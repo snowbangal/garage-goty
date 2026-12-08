@@ -31,22 +31,22 @@ button,input{font:inherit;color:inherit}
 
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(3vw,12px);background:var(--house);border-bottom:4px solid var(--line)}
-.logo{font-size:20px;color:var(--y);text-shadow:2px 2px 0 var(--line);white-space:nowrap}
+.logo{font-size:18px;color:var(--y);text-shadow:2px 2px 0 var(--line);white-space:nowrap}
 .ver{font:12px/1 inherit;font-family:inherit;background:#3a3166;color:var(--m);border:2px solid var(--line);padding:3px 6px;vertical-align:4px;cursor:pointer;text-shadow:none}.ver:hover{background:#4a3e8a}
 .logo small{display:block;font-size:13px;color:var(--mute);text-shadow:none}
-.stats{display:flex;flex-wrap:wrap;gap:8px;flex:1}
-.st{background:var(--panel);border:3px solid var(--line);padding:4px 10px;white-space:nowrap;font-size:15px}
+.stats{display:flex;flex-wrap:nowrap;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}.stats::-webkit-scrollbar{display:none}.st{flex:none}
+.st{background:var(--panel);border:3px solid var(--line);padding:4px 8px;white-space:nowrap;font-size:14px}
 .st b{color:var(--y);font-weight:700}.st.neg b{color:var(--p)}
 .spd{display:flex;gap:4px}.spd .pb{min-width:46px;padding:6px 8px}
 .spd .pb[aria-pressed=true],.auto[aria-pressed=true]{background:var(--m);color:#10261e;box-shadow:inset -3px -3px 0 #2e9c76,inset 3px 3px 0 #b6ffe4}
 </style>
 <header class="top">
-  <h1 class="logo">차고에서 GOTY까지 <button class="ver" id="verBtn" title="업데이트 기록 보기">v0.8</button><small id="sname">도트 스튜디오</small></h1>
+  <h1 class="logo">차고에서 GOTY까지 <button class="ver" id="verBtn" title="업데이트 기록 보기">v0.9</button><small id="sname">도트 스튜디오</small></h1>
   <div class="stats">
     <span class="st" id="sDate">1991년 1월 1주</span>
     <span class="st" id="sMoney">자금 <b>500만</b></span>
-    <span class="st" id="sExp">고정 지출 <b>월 0만</b></span>
-    <span class="st" id="sPL">지난달 손익 <b>-</b></span>
+    <span class="st" id="sExp" title="월급 + 월세 + 시설 유지비">월 지출 <b>0만</b></span>
+    <span class="st" id="sPL">지난달 <b>-</b></span>
     <span class="st" id="sFans">팬 <b>0</b></span>
     <span class="st" id="sRp">연구 <b>0</b></span>
   </div>
@@ -74,10 +74,10 @@ button,input{font:inherit;color:inherit}
 .pts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
 .pts div{background:#1d1838;border:2px solid var(--line);padding:4px 6px;font-size:13px}
 .pts b{display:block;font-size:20px;line-height:1.1}
-.acts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.acts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
 .acts .pb{font-size:15px;padding:8px 4px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top{gap:8px}.stats{order:3;flex-basis:100%;gap:5px}.st{padding:3px 7px}.acts{grid-template-columns:repeat(4,minmax(0,1fr))}.pts{grid-template-columns:repeat(3,minmax(0,1fr))}.logo{font-size:17px}.st{font-size:13px}}
+@media(max-width:600px){.top{gap:8px}.stats{order:3;flex-basis:100%;gap:5px}.st{padding:3px 7px}.acts{grid-template-columns:repeat(4,minmax(0,1fr))}.box{max-height:94vh;padding:14px 12px}.pts{grid-template-columns:repeat(3,minmax(0,1fr))}.logo{font-size:17px}.st{font-size:13px}}
 </style>
 <main class="wrap">
   <section>
@@ -91,6 +91,7 @@ button,input{font:inherit;color:inherit}
       <button class="pb" data-m="res">연구</button>
       <button class="pb" data-m="office">사무실</button>
       <button class="pb" data-m="rank">순위</button>
+      <button class="pb" data-m="book">도감</button>
     </nav>
   </section>
 
@@ -125,6 +126,14 @@ button,input{font:inherit;color:inherit}
 .rk td.n{text-align:right;white-space:nowrap}.rk td.r{color:var(--y);width:2.5em}
 .rk tr.me td{background:#2b2450;color:var(--y)}
 .rk small{display:block;color:var(--mute);font-size:12px}
+.tip{border-color:var(--m);background:#16302a}.tip b:first-child{color:var(--m)}
+.bk td,.bk th{text-align:center;padding:4px;font-size:13px;white-space:nowrap}.bk td small{display:block;font-size:11px;color:var(--mute)}.bk th{color:var(--ink)}
+@keyframes pop{0%{opacity:0;transform:scale(.4) translateY(8px)}70%{transform:scale(1.12)}100%{opacity:1;transform:none}}
+.reveal>*{animation:pop .45s both}.reveal>*:nth-child(1){animation-delay:.2s}.reveal>*:nth-child(2){animation-delay:.6s}.reveal>*:nth-child(3){animation-delay:1s}.reveal>*:nth-child(4){animation-delay:1.4s}
+.late{animation:pop .5s 1.9s both}.late2{animation:pop .5s 2.4s both}
+.nom{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#1d1838;border:3px solid var(--line);padding:8px 10px;margin-top:6px;animation:pop .45s both}
+.nom.win{border-color:var(--y);background:#3a2f10}.nom b{color:var(--y);font-size:20px}
+.troph{display:block;margin:6px auto 0;image-rendering:pixelated}
 .score{font-size:48px;color:var(--y);text-align:center;line-height:1.1;margin:8px 0 0}
 .box{width:100%;max-width:640px;max-height:90vh;overflow:auto;background:var(--panel);border:4px solid var(--line);box-shadow:0 0 0 4px #3a3166,8px 8px 0 4px var(--line);padding:20px}
 .box h2{font-size:24px;color:var(--y);margin-bottom:6px}
@@ -160,11 +169,12 @@ input.tx{width:100%;font-size:16px;min-height:44px;background:#0b0918;border:3px
 
 <div class="ov" id="start">
   <div class="box">
-    <h2>차고에서 GOTY까지 <button class="ver" id="verBtn2" title="업데이트 기록 보기">v0.8</button></h2>
+    <h2>차고에서 GOTY까지 <button class="ver" id="verBtn2" title="업데이트 기록 보기">v0.9</button></h2>
     <p>1991년, 부모님 집 차고에서 게임 회사를 차렸습니다. 직원을 모으고, 게임을 만들고, 20년 안에 <b style="color:var(--y)">올해의 게임</b>과 <b style="color:var(--y)">명예의 전당</b>을 노려 보세요.</p>
     <p class="mute" style="font-size:14px">시간은 실시간으로 흐릅니다. 위의 배속 버튼(또는 스페이스·1~3 키)으로 속도를 바꾸고, 중간중간 뜨는 선택지로 회사의 운명을 정하세요.</p>
     <h3>스튜디오 이름</h3>
     <input class="tx" id="stName" maxlength="14" value="도트 스튜디오" aria-label="스튜디오 이름">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer"><input type="checkbox" id="tutChk" checked style="width:20px;height:20px"> 튜토리얼 안내 보기 (처음이라면 추천)</label>
     <div class="row"><button class="pb" id="rkBtn">랭킹·전적</button><button class="pb" id="cont" hidden>이어하기</button><button class="pb go" id="begin">창업하기</button></div>
   </div>
 </div>
@@ -232,8 +242,23 @@ const CONG=[{n:'동네 일감',req:40,c:'#5ce1b0',list:['동네 학원 홈페이
 const OFFN=['차고','원룸 사무실','작은 사무실','중형 사무실','스튜디오','빌딩 한 층','자사 사옥'],OFFD=[2,3,4,5,6,8,10],OFFR=[15,30,50,80,120,200,320],OFFC=[0,600,1500,3500,6000,15000,40000];
 const FAC=[{id:'plant',n:'화분 정원',d:'작업 중 체력 소모 -8%',c:80,of:1},{id:'chair',n:'인체공학 의자',d:'작업 중 체력 소모 -15%',c:300,of:2},{id:'arcade',n:'오락실 기계',d:'창의 포인트 +15%',c:600,of:3},{id:'meet',n:'회의실',d:'기획 단계 포인트 +15%',c:900,of:3},{id:'booth',n:'녹음 부스',d:'사운드 포인트 +20%',c:1400,of:4},{id:'artroom',n:'아트룸',d:'그래픽 포인트 +20%',c:1400,of:4},{id:'server',n:'서버실',d:'버그 발생 -25%',c:2500,of:5},{id:'cafe',n:'사내 카페',d:'쉬는 동안 체력 회복 +50%',c:3000,of:6},{id:'gym',n:'사내 헬스장',d:'작업 중 체력 소모 -15%',c:4000,of:6},{id:'museum',n:'게임 박물관',d:'매달 팬이 조금씩 늘어남',c:8000,of:7}];
 const RIVALS=[{n:'하늘비트',b:30000,g:1.14},{n:'별빛픽셀',b:18000,g:1.16},{n:'도깨비소프트',b:9000,g:1.21},{n:'용궁게임즈',b:4500,g:1.23},{n:'파란큐브',b:2200,g:1.25},{n:'네온오락실',b:1200,g:1.28},{n:'강철공방',b:600,g:1.32},{n:'달토끼게임즈',b:300,g:1.36}];
-const RKEY='garage-goty-records',VER='v0.8';
+const TRAITS=[
+ {id:'night',n:'야행성',d:'야근할 때 효율이 추가로 +30%',c:'#6fb6ff'},
+ {id:'debug',n:'버그 장인',d:'본인이 내는 버그 -50%, 버그 수정 +50%',c:'#5ce1b0'},
+ {id:'mood',n:'분위기 메이커',d:'팀 전체 체력 소모 -10%',c:'#ffcc33'},
+ {id:'perfect',n:'완벽주의자',d:'마무리 단계 포인트 +40%, 기획·제작 단계 -10%',c:'#ff7ac8'},
+ {id:'idea',n:'아이디어 뱅크',d:'창의 포인트 +30%',c:'#ff7ac8'},
+ {id:'fast',n:'손이 빠름',d:'모든 포인트 +15%, 본인이 내는 버그 +40%',c:'#ffcc33'},
+ {id:'tough',n:'체력왕',d:'본인 체력 소모 -40%',c:'#5ce1b0'},
+ {id:'weak',n:'저질 체력',d:'본인 체력 소모 +40%',c:'#ff5c8a'},
+ {id:'learner',n:'성장형',d:'능력치 성장 확률 2배',c:'#6fb6ff'},
+ {id:'stubborn',n:'고집쟁이',d:'기획 단계 포인트 +25%, 대신 팀 전체 체력 소모 +5%',c:'#ff5c8a'},
+ {id:'trendy',n:'트렌드 세터',d:'유행하는 장르·테마 작업 때 모든 포인트 +25%',c:'#ffcc33'},
+ {id:'fan',n:'장르 덕후',d:'좋아하는 장르 작업 때 모든 포인트 +30%',c:'#a06ad8'}];
+const TROPHY='<svg class="troph" width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c98f00" d="M3 2h10v1H3zM2 3h2v3H2zM12 3h2v3h-2zM3 6h1v1H3zM12 6h1v1h-1zM6 10h4v2H6zM4 13h8v2H4z"/><path fill="#ffcc33" d="M4 3h8v4H4zM5 7h6v2H5zM7 9h2v1H7zM5 12h6v1H5z"/><path fill="#fff6c0" d="M5 4h1v2H5z"/></svg>';
+const RKEY='garage-goty-records',VER='v0.9';
 const CHANGES=[
+ ['v0.9','2026.12.08','직원 특성 12종, 튜토리얼 안내, 도감(궁합표·장르·플랫폼·특성), 리뷰 순차 공개와 출시 축하 연출, 연말 시상식 화면, 모바일 화면 다듬기'],
  ['v0.8','2026.12.08','테스트 플레이 기반 밸런스 재조정 (중후반 리뷰 기대치 상승, 팬 보너스 폭주 수정, 라이벌 강화, 개발비 연도별 상승) · 버전 표시와 업데이트 기록'],
  ['v0.7','2026.12.08','월세·월급·시설 유지비 완화, 연구·시설 효과 강화, 사무실 단계별 효율 보너스, 업그레이드 보너스 표시, 지난달 손익 표시'],
  ['v0.6','2026.12.08','업계 순위, 최종 점수, 내 전적, 공유 온라인 랭킹'],
@@ -268,7 +293,7 @@ const posM=s=>s.pos<0?1:POS[s.pos].m;
 const teamM=()=>1+Math.max(.03,...S.staff.map(s=>s.pos>=0&&POS[s.pos].team||0));
 const rentOf=()=>OFFR[S.office-1]+facUp();
 const canPromote=s=>{if(s.pos<0||s.pos>=POS.length-1)return false;const n=POS[s.pos+1];if(n.one&&S.staff.some(x=>x.pos===s.pos+1))return false;return ssum(s)>=n.need&&(s.games||0)>=n.g};
-function grow(s,k,o){const v=s.st[k];if(R()<.07*50/(50+v)*(has('mentor')?1.5:1)){s.st[k]++;if(o){o.grow=o.grow||{};const g=o.grow[s.id]=o.grow[s.id]||{};g[k]=(g[k]||0)+1}return true}return false}
+function grow(s,k,o){const v=s.st[k];if(R()<.07*50/(50+v)*(has('mentor')?1.5:1)*(hasT(s,'learner')?2:1)){s.st[k]++;if(o){o.grow=o.grow||{};const g=o.grow[s.id]=o.grow[s.id]||{};g[k]=(g[k]||0)+1}return true}return false}
 const has=id=>!!(S&&S.tech&&S.tech[id]);
 const tk=(k,ph)=>(ph===0&&hasF('meet')?1.15:1)*(k==='cre'&&hasF('arcade')?1.15:1)*(k==='snd'&&hasF('booth')?1.2:1)*(k==='gfx'&&hasF('artroom')?1.2:1)*(ph===0&&has('doc')?1.2:1)*(k==='gfx'?(has('gfx1')?1.2:1)*(has('gfx3d')?1.25:1):1)*(k==='snd'&&has('snd1')?1.2:1)*(has('vcs')?1.1:1);
 const bonusTxt=ph=>{const pc=v=>Math.round((v-1)*100),out=[];PT.forEach(k=>{const v=pc(tk(k,ph)*engM()*offM());if(v)out.push(`${PTN[k]} +${v}%`)});const b=Math.round((1-bugG())*100);if(b)out.push(`버그 -${b}%`);return out.join(' · ')||'아직 없음'};
@@ -276,17 +301,26 @@ const offM=()=>1+.04*(S.office-1);
 const engM=()=>1+.15*(S.engine-1);
 const bugG=()=>(has('dbg')?.65:1)*(has('vcs')?.85:1)*(hasF('server')?.75:1);
 const bugF=()=>has('dbg')?1.4:1;
+const hasT=(s,id)=>!!(s&&s.tr&&s.tr.includes(id));
+function giveTraits(s){const pool=TRAITS.map(t=>t.id),a=[pick(pool)];if(R()<.3){let b=pick(pool);if(b!==a[0]&&!(a.includes('tough')&&b==='weak')&&!(a.includes('weak')&&b==='tough'))a.push(b)}s.tr=a;if(a.includes('fan'))s.fav=pick(GEN).id;return s}
+const trName=(s,id)=>id==='fan'&&s.fav?`${G(s.fav).n} 덕후`:TRAITS.find(t=>t.id===id).n;
+const traitBadges=s=>(s.tr||[]).length?`<div style="margin:4px 0">${s.tr.map(id=>{const t=TRAITS.find(x=>x.id===id);return`<span class="tier" style="background:${t.c};margin:0 6px 0 0">${trName(s,id)}</span><span class="mute" style="font-size:12px;margin-right:10px">${id==='fan'&&s.fav?`${G(s.fav).n} 작업 때 모든 포인트 +30%`:t.d}</span>`}).join('<br>')}</div>`:'';
+function tmul(s,k,ph,p){let m=1;if(hasT(s,'night')&&S.ot>0)m*=1.3;if(hasT(s,'perfect'))m*=ph===2?1.4:.9;if(hasT(s,'idea')&&k==='cre')m*=1.3;if(hasT(s,'fast'))m*=1.15;if(hasT(s,'stubborn')&&ph===0)m*=1.25;
+ if(p&&hasT(s,'trendy')&&S.trend&&(S.trend.id===p.g||S.trend.id===p.t))m*=1.25;if(p&&hasT(s,'fan')&&s.fav===p.g)m*=1.3;return m}
+const staDrain=s=>(hasT(s,'tough')?.6:1)*(hasT(s,'weak')?1.4:1)*(S.staff.some(x=>hasT(x,'mood'))?.9:1)*(S.staff.some(x=>hasT(x,'stubborn'))?1.05:1);
+function tipCard(id,html){if(!S.tut||S.tips[id])return'';S.tips[id]=1;return`<div class="card tip"><b>안내</b> ${html}</div>`}
+function tip(id,title,html){if(!S.tut||S.tips[id])return;S.tips[id]=1;modal(`<h2>${title}</h2><div class="card tip">${html}</div><p class="mute" style="font-size:13px">안내는 처음 한 번만 나와요.</p><div class="row"><button class="pb" data-a="toff">안내 그만 보기</button><button class="pb go" data-a="x">알겠어요</button></div>`,b=>{if(b.dataset.a==='toff'){S.tut=0;log('튜토리얼 안내를 껐어요','sys');closeM()}})}
 const rank=f=>RANKS.filter(r=>f>=r[0]).pop()[1];
 
 function mkStaff(boost=0,ti){const yi=S.y-START,r=pick(ROLES);
  if(ti==null){const ws=TIER.map((t,i)=>t.w*(i?1+(S.office-1)*.3+yi*.05:1));let x=R()*ws.reduce((a,b)=>a+b);ti=0;for(;ti<3;ti++){x-=ws[ti];if(x<=0)break}}
  const tr=TIER[ti],b=()=>Math.round((rnd(6,16)+yi*3+boost)*tr.mul),st={P:b(),C:b(),G:b(),S:b()};st[r[1]]=Math.round(st[r[1]]*1.6+4);
- const s={id:++S.sid,n:pick(SUR)+pick(GIV),role:r[0],tier:ti,yrs:ri(...tr.yrs),pos:ri(...tr.pos),games:0,st,sta:100,hair:pick(HAIR),shirt:pick(SHIRT),skin:pick(SKIN)};s.sal=salOf(s);return s}
+ const s={id:++S.sid,n:pick(SUR)+pick(GIV),role:r[0],tier:ti,yrs:ri(...tr.yrs),pos:ri(...tr.pos),games:0,st,sta:100,hair:pick(HAIR),shirt:pick(SHIRT),skin:pick(SKIN)};giveTraits(s);s.sal=salOf(s);return s}
 function mkOffers(){const yi=S.y-START,reqs=CONG.map(g=>Math.round(g.req*(1+yi*.06))),pw=teamPow();let gm=0;reqs.forEach((r,i)=>{if(r<=pw)gm=i});
  return[Math.max(0,gm-1),gm,gm,Math.min(4,gm+1)].map(gi=>{const k=pick(PT),wk=ri(2,5),req=reqs[gi];return{n:pick(CONG[gi].list),g:gi,k,wk,req,need:Math.round(req*wk*.07*rnd(.85,1.15)),pay:Math.round((req*.25+15)*wk*rnd(.9,1.2))}})}
 function newTrend(){const all=[...GEN.map(g=>({id:g.id,n:g.n})),...THE.map(t=>({id:t.id,n:t.n}))];const t=pick(all);return{id:t.id,n:t.n,left:24}}
 function newState(name){
- const st={v:2,ofv:2,rv:RIVALS.map(r=>Math.round(r.b*rnd(.75,1.25))),yrev:0,indHist:[],bestInd:0,fac:{},sid:0,tech:{},resq:null,studio:name||'도트 스튜디오',y:START,w:0,day:0,money:400,fans:0,rp:0,office:1,engine:1,staff:[],cand:[],offers:[],proj:null,contract:null,games:[],ug:['act','puz','adv'],ut:['t0','t1','t2','t3'],known:{},compat:{},trend:null,cat:0,invest:0,ot:0,pause:0,log:[],moments:[],goty:[],broke:0,nextEvent:6,over:0,auto:false};
+ const st={v:2,ofv:2,tut:1,tips:{},rv:RIVALS.map(r=>Math.round(r.b*rnd(.75,1.25))),yrev:0,indHist:[],bestInd:0,fac:{},sid:0,tech:{},resq:null,studio:name||'도트 스튜디오',y:START,w:0,day:0,money:400,fans:0,rp:0,office:1,engine:1,staff:[],cand:[],offers:[],proj:null,contract:null,games:[],ug:['act','puz','adv'],ut:['t0','t1','t2','t3'],known:{},compat:{},trend:null,cat:0,invest:0,ot:0,pause:0,log:[],moments:[],goty:[],broke:0,nextEvent:6,over:0,auto:false};
  for(const g of GEN)for(const t of THE){const r=R();st.compat[g.id+'|'+t.id]=r<.22?1:r>.82?3:2}
  [['rpg','판타지'],['shm','우주'],['act','닌자'],['sim','요리'],['adv','탐정'],['rhy','연애'],['act','좀비'],['str','로봇'],['puz','동물']].forEach(([g,n])=>st.compat[g+'|'+THE.find(t=>t.n===n).id]=3);
  return st}
@@ -295,12 +329,12 @@ function moment(t){S.moments.push({d:shortDate(),t})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(!s||s.over)return null;
  if(s.v===1){s.sid=100;[...s.staff,...s.cand].forEach(x=>{if(x.pos!=null)return;if(x.role==='창업자'){Object.assign(x,{id:0,role:'',pos:-1,tier:-1,yrs:0,games:0})}else Object.assign(x,{id:++s.sid,pos:1,tier:0,yrs:0,games:0})});s.v=2}
- if(s.v===2){s.tech=s.tech||{};s.resq=s.resq||null;s.fac=s.fac||{};if(!s.rv){s.rv=RIVALS.map(r=>Math.round(r.b*r.g**(s.y-START)*rnd(.75,1.25)));s.yrev=0;s.indHist=[];s.bestInd=0}if(!s.ofv){s.office=[0,1,3,5][s.office]||1;s.ofv=2}}return s.v===2?s:null}catch(e){return null}}
+ if(s.v===2){s.tech=s.tech||{};s.resq=s.resq||null;s.fac=s.fac||{};[...s.staff,...s.cand].forEach(x=>{if(!x.tr)giveTraits(x)});s.tips=s.tips||{};if(!s.rv){s.rv=RIVALS.map(r=>Math.round(r.b*r.g**(s.y-START)*rnd(.75,1.25)));s.yrev=0;s.indHist=[];s.bestInd=0}if(!s.ofv){s.office=[0,1,3,5][s.office]||1;s.ofv=2}}return s.v===2?s:null}catch(e){return null}}
 
 /* ---------- 시뮬레이션 ---------- */
 function simDay(){
  const working=!!(S.proj||S.contract);
- for(const s of S.staff){const b=s.sta;s.sta=clamp(working?s.sta-(S.ot>0?2.2:1.2)*(has('coffee')?.8:1)*(hasF('plant')?.92:1)*(hasF('chair')?.85:1)*(hasF('gym')?.85:1)*(1-.03*(S.office-1))+(S.cat?.3:0):s.sta+2*(has('lounge')?1.8:1)*(hasF('cafe')?1.5:1),0,100);if(b>=15&&s.sta<15)log(`${jo(s.n,'이','가')} 지쳐서 능률이 절반으로 떨어졌다. 작업이 끝나면 쉬게 해 주세요`,'bad')}
+ for(const s of S.staff){const b=s.sta;s.sta=clamp(working?s.sta-staDrain(s)*(S.ot>0?2.2:1.2)*(has('coffee')?.8:1)*(hasF('plant')?.92:1)*(hasF('chair')?.85:1)*(hasF('gym')?.85:1)*(1-.03*(S.office-1))+(S.cat?.3:0):s.sta+2*(has('lounge')?1.8:1)*(hasF('cafe')?1.5:1),0,100);if(b>=15&&s.sta<15)tip('tired','직원이 지쳤어요',`<p>체력이 15 아래로 떨어진 직원은 능률이 <b>절반</b>이 돼요. 머리 위에 Z가 떠 있는 직원이에요.</p><p>작업이 없을 때 체력이 회복되니, 큰 작품 사이에 잠깐 쉬어 가세요. 연구(커피 머신·휴게실)와 시설, 특성(체력왕·분위기 메이커)으로도 줄일 수 있어요.</p>`);if(b>=15&&s.sta<15)log(`${jo(s.n,'이','가')} 지쳐서 능률이 절반으로 떨어졌다. 작업이 끝나면 쉬게 해 주세요`,'bad')}
  if(S.proj)devDay();else if(S.contract)conDay();
  if(open&&S.proj&&S.proj.hold){S.proj.hold=0;return}
  S.day++;if(S.day>=5){S.day=0;weekEnd()}
@@ -316,16 +350,16 @@ function devDay(){
    const w=ph===0?{fun:t.P*.6+t.C*.2,cre:t.P}:ph===1?{fun:t.C*.8+t.P*.2,cre:t.P*.3,gfx:t.G,snd:t.S}:{fun:t.C*.5,gfx:t.G*.3,snd:t.S*.3};
    for(const k in w)w[k]*=f.m[k]??1;
    let tot=0;for(const k in w)tot+=w[k];let x=R()*tot,k='fun';for(const kk in w){x-=w[kk];if(x<=0){k=kk;break}}
-   const U=tk(k,ph)*eng,a=w[k]/16*eff*2*tk(k,ph);p.pts[k]+=a;p.bon=(p.bon||0)+a*(1-1/U);p.tot=(p.tot||0)+a;S.rp+=a*.03;bubble(i,'+'+Math.max(1,Math.round(a)),PTC[k]);if(grow(s,k==='cre'?'P':k==='gfx'?'G':k==='snd'?'S':ph===0?'P':'C',p))bubble(i,'+1','#ffffff');
+   const U=tk(k,ph)*eng,a=w[k]/16*eff*2*tk(k,ph)*tmul(s,k,ph,p);p.pts[k]+=a;p.bon=(p.bon||0)+a*(1-1/U);p.tot=(p.tot||0)+a;S.rp+=a*.03;bubble(i,'+'+Math.max(1,Math.round(a)),PTC[k]);if(grow(s,k==='cre'?'P':k==='gfx'?'G':k==='snd'?'S':ph===0?'P':'C',p))bubble(i,'+1','#ffffff');
   }
-  if(ph===1&&R()<.22*60/(60+t.C)*bugG()){p.bugs++;if(R()<.5)bubble(i,'+1',PTC.bug)}
-  if(ph===2&&p.bugs>0){const rm=t.C/40*eff*(f.b||1)*bugF();p.bugs=Math.max(0,p.bugs-rm);if(R()<.4)grow(s,'C',p);if(R()<.3)bubble(i,'-'+Math.max(1,Math.round(rm)),PTC.bug)}
+  if(ph===1&&R()<.22*60/(60+t.C)*bugG()*(hasT(s,'debug')?.5:1)*(hasT(s,'fast')?1.4:1)){p.bugs++;if(R()<.5)bubble(i,'+1',PTC.bug)}
+  if(ph===2&&p.bugs>0){const rm=t.C/40*eff*(f.b||1)*bugF()*(hasT(s,'debug')?1.5:1);p.bugs=Math.max(0,p.bugs-rm);if(R()<.4)grow(s,'C',p);if(R()<.3)bubble(i,'-'+Math.max(1,Math.round(rm)),PTC.bug)}
  });
  p.prog++;if(p.prog>=total)release();
 }
 function conDay(){
  const c=S.contract,map={fun:'C',cre:'P',gfx:'G',snd:'S'},eng=(1+.1*(S.engine-1))*offM();
- S.staff.forEach((s,i)=>{const a=s.st[map[c.k]]/16*rnd(.6,1.4)*eng*posM(s)*(s.sta<15?.5:1);c.got+=a;if(R()<.5)grow(s,map[c.k],c);if(R()<.35)bubble(i,'+'+Math.max(1,Math.round(a*2)),PTC[c.k])});
+ S.staff.forEach((s,i)=>{const a=s.st[map[c.k]]/16*rnd(.6,1.4)*eng*posM(s)*tmul(s,c.k,1,null)*(s.sta<15?.5:1);c.got+=a;if(R()<.5)grow(s,map[c.k],c);if(R()<.35)bubble(i,'+'+Math.max(1,Math.round(a*2)),PTC[c.k])});
  if(c.got>=c.need)finishContract();
 }
 function growList(o){return S.staff.filter(s=>o.grow&&o.grow[s.id]).map(s=>`${s.n} ${Object.entries(o.grow[s.id]).map(([k,v])=>STN[k]+' +'+v).join(', ')}`)}
@@ -348,6 +382,7 @@ function weekEnd(){
 }
 function monthEnd(){
  S.staff.forEach(s=>s.sal=salOf(s));const sal=S.staff.reduce((a,s)=>a+s.sal,0),rent=rentOf();S.money-=sal+rent;S.lastPL={i:Math.round(S.mIn||0),o:sal+rent};S.mIn=0;log(`고정 지출 -${fmt(sal+rent)} (월급 ${fmt(sal)} · 월세·시설 ${fmt(rent)})`);if(hasF('museum')){const f=Math.round(300+Math.min(S.fans*.01,5000));S.fans+=f}
+ tip('month','첫 월말 정산',`<p>매달 말에 <b>월급과 월세·시설 유지비</b>가 빠져나가요. 위쪽 <b>월 지출</b>과 <b>지난달</b>(손익) 칸에서 확인할 수 있어요.</p><p>월말 자금이 3개월 연속 마이너스면 <b>폐업</b>해요. 게임 수익이 들어오기 전까지는 외주로 버티는 것도 방법이에요.</p>`);
  if(S.money<0){S.broke++;log(`자금이 바닥났다! (${S.broke}/3개월) 3개월 연속 적자면 폐업합니다`,'bad');if(S.broke>=3){ending('broke');return}}else S.broke=0;
  if(S.w%8===0)S.cand=[mkStaff(),mkStaff(),mkStaff()];
  if(!S.contract)S.offers=mkOffers();
@@ -355,11 +390,15 @@ function monthEnd(){
 }
 function yearEnd(){
  const yr=S.y,best=S.games.filter(g=>g.y===yr).sort((a,b)=>b.score-a.score)[0];
- if(best){const rival=Math.min(39,ri(31,36)+Math.floor((yr-START)/5));
-  if(best.score>=rival){const prize=300+(yr-START)*100,fan=Math.round(3000+Math.min(S.fans*.1,30000));S.money+=prize;S.fans+=fan;S.goty.push({y:yr,name:best.name});best.goty=1;moment(`「${best.name}」 올해의 게임 수상`);
-   log(`${yr} 올해의 게임 — 「${best.name}」 수상!`,'good');
-   modal(`<h2>${yr} 올해의 게임</h2><p class="total">🏆</p><p class="verdict">「${esc(best.name)}」 수상!</p><p>상금 ${fmt(prize)}과 팬 ${fmtN(fan)}명을 얻었습니다. 사무실 선반에 트로피가 하나 늘었어요.</p><div class="row"><button class="pb go" data-a="x">계속</button></div>`)}
-  else log(`${yr} 올해의 게임은 ${pick(RIVALS).n}의 작품에게 돌아갔다 (우리 최고작 ${best.score}점)`,'bad')}
+ if(best){const rival=Math.min(39,ri(31,36)+Math.floor((yr-START)/5)),win=best.score>=rival,rv=[0,1,2].map(i=>{const r=RIVALS[(yr+i*3)%RIVALS.length],gg=pick(GEN),tt=pick(THE);return{n:`${pick(TW[tt.n])} ${pick(GW[gg.id])}`,c:r.n,sc:i?rival-ri(1,4):rival}}),
+   noms=[...rv,{n:best.name,c:S.studio,sc:best.score,me:1}].sort((a,b)=>b.sc-a.sc||(b.me?1:-1)),winner=win?noms.find(x=>x.me):noms.find(x=>!x.me);
+  let reward='';
+  if(win){const prize=300+(yr-START)*100,fan=Math.round(3000+Math.min(S.fans*.1,30000));S.money+=prize;S.fans+=fan;S.goty.push({y:yr,name:best.name});best.goty=1;moment(`「${best.name}」 올해의 게임 수상`);log(`${yr} 올해의 게임 — 「${best.name}」 수상!`,'good');reward=`상금 ${fmt(prize)}과 팬 ${fmtN(fan)}명을 얻었어요. 사무실 선반에 트로피가 하나 늘었어요.`;party=360;confetti(90)}
+  else{log(`${yr} 올해의 게임은 ${winner.c}의 「${winner.n}」에게 돌아갔다 (우리 최고작 ${best.score}점)`,'bad');if(best.score>=rival-4){const fan=Math.round(500+Math.min(S.fans*.02,5000));S.fans+=fan;reward=`후보에 오른 것만으로도 화제가 됐어요. 팬 +${fmtN(fan)}`}}
+  if(best.score>=rival-6)modal(`<h2>${yr} 올해의 게임 시상식</h2>${tipCard('goty','해마다 연말에 그해 출시작 중 최고작이 후보에 올라요. 라이벌 작품보다 점수가 높으면 수상! 해가 갈수록 경쟁작 수준도 올라가요.')}<p class="mute">후보작</p>
+   ${noms.map((x,i)=>`<div class="nom${x===winner?' win':''}" style="animation-delay:${.3+i*.45}s"><span>「${esc(x.n)}」<small class="mute" style="display:block;font-size:12px">${esc(x.c)}${x.me?' (우리)':''}</small></span><b>${x.sc}</b></div>`).join('')}
+   <div style="animation:pop .6s ${.5+noms.length*.45}s both">${win?TROPHY:''}<p class="verdict" style="font-size:20px">${win?`수상! 「${esc(best.name)}」`:`수상작: ${esc(winner.c)} 「${esc(winner.n)}」`}</p><p style="text-align:center">${reward||'다음 해를 노려 봐요.'}</p></div>
+   <div class="row"><button class="pb go" data-a="x">계속</button></div>`)}
  {const rk=1+S.rv.filter(v=>v>S.yrev).length,first=!S.bestInd||rk<S.bestInd;S.indHist.push({y:yr,r:rk,v:Math.round(S.yrev)});
   log(`${yr}년 업계 순위 ${rk}위 / ${RIVALS.length+1}개사 (연 매출 ${fmt(S.yrev)})`,rk<=3?'good':'sys');
   if(first){S.bestInd=rk;if(rk<=3)moment(rk===1?`업계 매출 1위 달성!`:`업계 순위 ${rk}위 진입`)}
@@ -373,7 +412,7 @@ function askPhase(){
  const p=S.proj,ph=p.ph,g=G(p.g);
  if(S.auto){p.focus[ph]=ph===0?(g.w.fun>=g.w.cre?1:2):ph===1?(g.w.gfx>=g.w.snd?1:2):(p.bugs>6?1:0);log(`[자동] ${PHN[ph]} 단계: ${FOCUS[ph][p.focus[ph]].n}`);return}
  modal(`<h2>${PHN[ph]} 단계 시작</h2><p>「${esc(p.name)}」 팀이 방향을 묻습니다.${ph===2?` 현재 버그 <b style="color:var(--p)">${Math.round(p.bugs)}개</b>.`:''}</p>`+
-  FOCUS[ph].map((o,i)=>`<button class="pb opt" data-a="f" data-i="${i}">${o.n}<small>${o.d}</small></button>`).join(''),
+  tipCard('phase','개발은 <b>기획 → 제작 → 마무리</b> 3단계예요. 단계마다 어디에 힘을 줄지 고르면 해당 포인트가 더 많이 쌓여요. 장르마다 중요한 포인트가 달라서(도감의 장르 탭 참고) 거기에 맞추면 좋아요. 마무리 단계에서는 버그를 잡아야 감점을 피할 수 있어요.')+FOCUS[ph].map((o,i)=>`<button class="pb opt" data-a="f" data-i="${i}">${o.n}<small>${o.d}</small></button>`).join(''),
   b=>{if(b.dataset.a!=='f')return;p.focus[ph]=+b.dataset.i;log(`${PHN[ph]} 단계: ${FOCUS[ph][+b.dataset.i].n}`);closeM()});
 }
 function release(){
@@ -392,6 +431,7 @@ function release(){
  const s10=10*(1-Math.exp(-1.6*Q/Tg)),critics=CR.map(()=>clamp(Math.round(s10+rnd(-1.1,1.1)),1,10)),score=critics.reduce((a,b)=>a+b);
  const units=Math.round(share(pl,S.y)*170*(score/40)**3*sc.sale*(1+Math.log10(1+S.fans/5000)*.5)*(tr?1.2:1)*(has('mkt')?1.2:1)*(has('online')?1.25:1)*(p.p==='sp'&&has('mobile')?1.4:1)*(orig?1+orig.score/80:1));
  const gm={name:p.name,g:p.g,t:p.t,p:p.p,scale:p.scale,y:S.y,critics,score,units,sold:0,rev:0,wk:0,cut:S.invest?.2:0};
+ party=score>=36?360:score>=30?240:score>=22?120:0;if(party)confetti(score>=36?90:score>=30?60:30);
  S.invest=0;S.known[key]=c;S.rp+=Math.round(score/2);S.games.push(gm);
  const gl=growList(p);S.staff.forEach(s=>{s.games=(s.games||0)+1;s.sal=salOf(s)});const pr=S.staff.filter(canPromote);
  if(pr.length)log(`승진 가능: ${pr.map(s=>s.n).join(', ')} (직원 메뉴)`,'good');
@@ -401,8 +441,9 @@ function release(){
  const best=Math.max(...S.games.map(x=>x.score));if(score===best&&S.games.length>1&&score>=30)moment(`최고작 갱신 「${p.name}」 ${score}점`);
  const v=score>=36?'명예의 전당 입성!':score>=30?'대히트 예감!':score>=22?'준수한 평가':score>=14?'아쉬운 평가':'혹평…';
  modal(`<h2>「${esc(p.name)}」 출시!</h2><p class="mute">${g.n} · ${T(p.t).n} · ${pl.n} · ${sc.n}</p>
-  <div class="crit">${critics.map((x,i)=>`<div><b>${x}</b>${CR[i]}</div>`).join('')}</div>
-  <p class="total">${score}<small> / 40</small></p><p class="verdict">${v}</p>
+  <div class="crit reveal">${critics.map((x,i)=>`<div><b>${x}</b>${CR[i]}</div>`).join('')}</div>
+  <p class="total late">${score}<small> / 40</small></p><p class="verdict late2">${v}</p>
+  ${tipCard('release','리뷰 점수가 높을수록 판매량이 크게 늘어요(점수의 세제곱에 비례). 수익은 앞으로 16주에 걸쳐 들어오고, 팬이 늘면 다음 작품도 더 잘 팔려요. 대신 팬과 연차가 늘수록 평론가 기대치도 올라가요.')}
   <h3>평가 포인트</h3><ul>${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   <p>예상 판매량 약 ${fmtN(units)}장${gm.cut?' (투자자 몫 20% 제외)':''}. 앞으로 16주 동안 수익이 들어옵니다.</p>
   ${p.tot&&(p.bon||0)<1?'<p class="mute">아직 업그레이드 보너스가 없어요. 연구·시설·엔진·사무실 이사로 포인트를 늘릴 수 있어요.</p>':''}${p.tot&&(p.bon||0)>=1?`<div class="card"><p style="margin:0">연구·시설·엔진·사무실 보너스로 얻은 포인트 <b style="color:var(--m)">+${Math.round(p.bon||0)}</b> <span class="mute">(전체 ${Math.round(p.tot)} 중 ${Math.round((p.bon||0)/p.tot*100)}%)</span></p></div>`:''}
@@ -463,6 +504,7 @@ function menuNew(sel){
  const tr=id=>S.trend&&S.trend.id===id?'<small>유행</small>':'';
  show(`<h2>새 게임 기획</h2><h3>제목</h3><div style="display:flex;gap:8px"><input class="tx" id="gname" maxlength="20" value="${esc(sel.name)}" aria-label="게임 제목"><button class="pb" data-a="rn">랜덤</button></div>
   ${hits.length?`<h3>속편</h3><div class="chips">${chip(sel.seq<0,'새 작품','data-a="q" data-v="-1"')}${hits.map(([g,i])=>chip(sel.seq===i,`${esc(g.name)} <span class="mute">${g.score}점</span>`,`data-a="q" data-v="${i}"`)).join('')}</div>`:''}
+  ${tipCard('newgame','<b>장르×테마 궁합</b>이 점수에 크게 영향을 줘요. 궁합은 출시해 봐야 알 수 있고, 알아낸 궁합은 <b>도감</b>에 쌓여요. 직전 작품과 같은 장르나 테마를 쓰면 식상하다는 감점이 있어요. 플랫폼마다 잘 맞는 장르가 있고, 시장 규모가 클수록 많이 팔려요.')}
   <h3>장르</h3><div class="chips">${S.ug.map(id=>chip(sel.g===id,G(id).n+tr(id),`data-a="g" data-v="${id}"`)).join('')}</div>
   <h3>테마</h3><div class="chips">${S.ut.map(id=>chip(sel.t===id,T(id).n+tr(id),`data-a="t" data-v="${id}"`)).join('')}</div>
   <h3>플랫폼</h3><div class="chips">${avail.map(p=>chip(sel.p===p.id,`${p.n} <span class="mute">${p.fee?fmt(p.fee):'무료'}</span>`,`data-a="p" data-v="${p.id}"`)).join('')}</div>
@@ -495,9 +537,9 @@ function menuCon(){
 }
 function menuHire(){
  const full=S.staff.length>=desks();
- show(`<h2>직원 고용</h2><p class="mute">책상 ${S.staff.length}/${desks()} · 지금 고정 지출 월 ${fmt(snap().e)} · 계약금은 등급에 따라 월급의 2~6배예요. 후보는 2달마다 바뀌고, 사무실이 클수록 경력자가 많이 지원해요.</p>
+ show(`<h2>직원 고용</h2>${tipCard('hire','후보는 <b>신입·경력·베테랑·스타</b> 등급이 있어요. 등급이 높을수록 능력치가 높지만 월급과 계약금도 비싸요. 직원마다 <b>특성</b>이 있어서, 팀 구성에 따라 효율이 달라져요. 책상 수는 사무실 크기로 정해져요.')}<p class="mute">책상 ${S.staff.length}/${desks()} · 지금 고정 지출 월 ${fmt(snap().e)} · 계약금은 등급에 따라 월급의 2~6배예요. 후보는 2달마다 바뀌고, 사무실이 클수록 경력자가 많이 지원해요.</p>
   ${S.cand.map((s,i)=>{const sign=s.sal*TIER[s.tier].sign;return`<div class="card"><div class="hd"><b>${esc(s.n)}<span class="tier" style="background:${TIER[s.tier].c}">${TIER[s.tier].n}</span></b><span>월급 ${fmt(s.sal)}</span></div>
-   <p class="mute" style="font-size:13px;margin:2px 0 4px">${title(s)} · ${s.yrs?`경력 ${s.yrs}년`:'경력 없음'} · 능력 합계 ${ssum(s)}</p>${statBars(s)}
+   <p class="mute" style="font-size:13px;margin:2px 0 4px">${title(s)} · ${s.yrs?`경력 ${s.yrs}년`:'경력 없음'} · 능력 합계 ${ssum(s)}</p>${traitBadges(s)}${statBars(s)}
    <div class="btns"><button class="pb" data-a="h" data-i="${i}"${full||S.money<sign?' disabled':''}>고용 (계약금 ${fmt(sign)})</button></div></div>`}).join('')||'<p>지금은 후보가 없어요.</p>'}
   ${full?'<p style="color:var(--p)">책상이 꽉 찼어요. 사무실을 넓혀 보세요.</p>':''}
   <div class="row"><button class="pb" data-a="ad"${S.money<30?' disabled':''}>구인 광고 다시 내기 (30만)</button><button class="pb" data-a="x">닫기</button></div>`,
@@ -507,10 +549,10 @@ function menuHire(){
 let fireArm=-1;
 function menuStaff(){
   const sal=S.staff.reduce((a,s)=>a+salOf(s),0);
- show(`<h2>직원 관리</h2><p class="mute">개발·외주에 참여하면 능력치가 조금씩 오르고, 조건을 채우면 승진할 수 있어요. 직급이 높을수록 본인 효율이 오르고, 팀장 이상은 팀 전체에 보너스를 줘요. 훈련은 능력치 +2~5${has('edu')?'(+1)':''}, 체력 -15.</p>
+ show(`<h2>직원 관리</h2>${tipCard('staff','개발에 참여하면 능력치가 조금씩 오르고, 조건을 채우면 <b>승진</b>할 수 있어요. 체력이 15 아래로 떨어지면 능률이 절반이 되니, 작업 사이사이에 쉬게 해 주세요(진행 중인 작업이 없으면 체력이 회복돼요).')}<p class="mute">개발·외주에 참여하면 능력치가 조금씩 오르고, 조건을 채우면 승진할 수 있어요. 직급이 높을수록 본인 효율이 오르고, 팀장 이상은 팀 전체에 보너스를 줘요. 훈련은 능력치 +2~5${has('edu')?'(+1)':''}, 체력 -15.</p>
   <div class="grid2"><div><b>${fmt(sal)}</b>월급 합계</div><div><b>${fmt(rentOf())}</b>월세·시설 유지비</div><div><b>${fmt(sal+rentOf())}</b>월 고정 지출</div><div><b>+${Math.round((teamM()-1)*100)}%</b>리더십 팀 보너스</div></div>
   ${S.staff.map((s,i)=>{const nx=s.pos>=0&&s.pos<POS.length-1?POS[s.pos+1]:null;return`<div class="card"><div class="hd"><b>${esc(s.n)} <span class="mute">${title(s)}</span></b><span>${s.pos<0?'월급 없음':'월급 '+fmt(salOf(s))}</span></div>
-   <p class="mute" style="font-size:13px;margin:2px 0 4px">${s.tier>=0?TIER[s.tier].n+' 입사 · ':''}참여작 ${s.games||0}개 · 능력 합계 ${ssum(s)}${nx?` · 다음 ${nx.n}: 능력 ${nx.need}, 참여작 ${nx.g}개${nx.one?', 1명만':''}`:''}</p>${statBars(s)}
+   <p class="mute" style="font-size:13px;margin:2px 0 4px">${s.tier>=0?TIER[s.tier].n+' 입사 · ':''}참여작 ${s.games||0}개 · 능력 합계 ${ssum(s)}${nx?` · 다음 ${nx.n}: 능력 ${nx.need}, 참여작 ${nx.g}개${nx.one?', 1명만':''}`:''}</p>${traitBadges(s)}${statBars(s)}
    <div class="sb"><span>체력</span><span class="bar"><i style="width:${s.sta}%;background:${s.sta<30?'var(--p)':'var(--m)'}"></i></span><span class="n">${Math.round(s.sta)}</span></div>
    <div class="btns">${Object.keys(STN).map(k=>{const c=Math.round((30+s.st[k]*2)*(has('edu')?.7:1));return`<button class="pb" data-a="tr" data-i="${i}" data-k="${k}"${S.money<c||s.sta<15?' disabled':''}>${STN[k]}+ ${fmt(c)}</button>`}).join('')}
    ${canPromote(s)?`<button class="pb go" data-a="pr" data-i="${i}">${jo(nx.n,'으로','로')} 승진 (월급 ${fmt(salOf(s))}→${fmt(salOf(s,s.pos+1))})</button>`:''}
@@ -540,7 +582,7 @@ function menuRes(){
   `<h3>새 장르 (3주)</h3><div class="chips">${GEN.filter(g=>!S.ug.includes(g.id)).map(g=>chip(false,`${g.n} <span class="mute">${g.c}P</span>`,`data-a="r" data-k="gen:${g.id}"`,busy||S.rp<g.c)).join('')||'<span class="mute">모두 해금!</span>'}</div>
   <h3>새 테마 (2주)</h3><div class="chips">${THE.filter(t=>!S.ut.includes(t.id)).map(t=>chip(false,`${t.n} <span class="mute">${t.c}P</span>`,`data-a="r" data-k="the:${t.id}"`,busy||S.rp<t.c)).join('')||'<span class="mute">모두 해금!</span>'}</div>`}
  else body=TECH.filter(x=>x.cat===resTab).map(x=>card('tech:'+x.id,reqMiss(x),has(x.id))).join('');
- show(`<h2>연구소</h2><p>연구 포인트 <b style="color:var(--y)">${Math.floor(S.rp)}</b> · 기술 ${doneN}/${TECH.length} 완료 · 엔진 Lv.${S.engine}</p>
+ show(`<h2>연구소</h2>${tipCard('res','개발·외주를 하면 <b>연구 포인트</b>가 쌓여요. 연구는 한 번에 하나씩, 몇 주에 걸쳐 진행되고 그동안에도 게임 개발은 계속할 수 있어요. 초반엔 <b>개발</b> 탭과 <b>복지</b> 탭이 효과가 바로 느껴져요.')}<p>연구 포인트 <b style="color:var(--y)">${Math.floor(S.rp)}</b> · 기술 ${doneN}/${TECH.length} 완료 · 엔진 Lv.${S.engine}</p>
   <p class="mute" style="font-size:14px">개발·외주를 하면 포인트가 쌓여요. 연구는 한 번에 하나씩, 몇 주에 걸쳐 진행돼요.</p>
   ${S.resq?`<div class="card"><div class="hd"><b>연구 중: ${esc(S.resq.n)}</b><span>${S.resq.left}주 남음</span></div><div class="bar"><i style="width:${(1-S.resq.left/S.resq.total)*100}%;background:var(--b)"></i></div></div>`:''}
   <div class="chips" style="margin-top:12px">${tabs.map(t=>chip(resTab===t,t,`data-a="tab" data-v="${t}"`)).join('')}</div>
@@ -558,7 +600,7 @@ function finishRes(){
 }
 function menuOffice(){
  const L=S.office,nxt=L<7?L:-1;
- show(`<h2>사무실</h2><p>지금: <b style="color:var(--y)">${OFFN[L-1]}</b> · 책상 ${desks()}개 · 월세 ${fmt(OFFR[L-1])} · 시설 유지비 ${fmt(facUp())}</p>
+ show(`<h2>사무실</h2>${tipCard('office','사무실이 넓어지면 책상이 늘고, 단계마다 개발 효율 +4%가 붙어요. 대신 월세가 오르니 위쪽 <b>지난달</b> 손익을 보면서 이사하세요. 시설은 설치비의 1%를 매달 유지비로 내요.')}<p>지금: <b style="color:var(--y)">${OFFN[L-1]}</b> · 책상 ${desks()}개 · 월세 ${fmt(OFFR[L-1])} · 시설 유지비 ${fmt(facUp())}</p>
   <h3>이사</h3><ol class="tl">${OFFN.map((n,i)=>`<li style="${i===L-1?'color:var(--y)':i<L-1?'opacity:.5':''}"><time>Lv.${i+1}</time><span>${n} · 책상 ${OFFD[i]}개 · 월세 ${fmt(OFFR[i])}${i?` · 이사 ${fmt(OFFC[i])}`:''}${i===2?' · 대형 게임':''}${i===4?' · 초대형 게임(연구 필요)':''}${i===L-1?' ← 지금':''}</span></li>`).join('')}</ol>
   ${nxt>0?`<div class="btns"><button class="pb go" data-a="up"${S.money<OFFC[nxt]?' disabled':''}>${OFFN[nxt]}로 이사 (${fmt(OFFC[nxt])})</button></div>`:'<p>최고의 사옥을 갖췄어요!</p>'}
   <h3>시설</h3><p class="mute" style="font-size:13px;margin:0">시설은 설치비의 1%를 매달 유지비로 내요. 사무실이 넓어야 들일 수 있는 시설도 있어요.</p>
@@ -611,6 +653,21 @@ function ending(kind){
   if(r.st==='best'||r.st==='kept'){const m=await myOnlineRank();if(m)onl+=` 현재 ${m[0]}위 / ${m[1]}명`}
   const e=$('#endOnline');if(e)e.textContent=onl});
 }
+let bkTab='궁합표';
+function menuBook(){
+ const tabs=['궁합표','장르','플랫폼','특성'];let body='';
+ if(bkTab==='궁합표'){
+  const sym=(k)=>{const kn=S.known[k];if(kn)return`<b style="color:${['','var(--p)','var(--b)','var(--y)'][kn]}">${['','×','○','★'][kn]}</b>`;if(has('survey'))return`<span style="color:${['','var(--p)','var(--b)','var(--y)'][S.compat[k]]};opacity:.55">${['','×','○','★'][S.compat[k]]}</span>`;return'<span class="mute">?</span>'};
+  const best=k=>{const g=S.games.filter(x=>x.g+'|'+x.t===k);return g.length?`<small>${Math.max(...g.map(x=>x.score))}</small>`:''};
+  const found=Object.keys(S.known).length;
+  body=`<p>알아낸 궁합 <b style="color:var(--y)">${found}</b> / ${GEN.length*THE.length} · <b style="color:var(--y)">★</b> 최고 <b style="color:var(--b)">○</b> 무난 <b style="color:var(--p)">×</b> 별로${has('survey')?' · 흐린 기호는 시장 조사로 얻은 예감':''} · 작은 숫자는 그 조합 최고 점수</p>
+  <div class="scroll"><table class="rk bk"><tr><th></th>${GEN.map(g=>`<th style="${S.ug.includes(g.id)?'':'opacity:.4'}">${g.n}</th>`).join('')}</tr>${THE.map(t=>`<tr><th style="${S.ut.includes(t.id)?'':'opacity:.4'}">${t.n}</th>${GEN.map(g=>`<td>${sym(g.id+'|'+t.id)}${best(g.id+'|'+t.id)}</td>`).join('')}</tr>`).join('')}</table></div>
+  <p class="mute" style="font-size:13px">궁합은 판마다 새로 정해져요. 몇몇 조합은 어느 판에서나 최고예요.</p>`}
+ else if(bkTab==='장르')body=`<p>장르마다 리뷰에서 중요하게 보는 포인트가 달라요. 막대가 길수록 그 포인트가 점수에 크게 반영돼요.</p>`+GEN.map(g=>`<div class="card"><div class="hd"><b>${g.n}</b><span class="mute">${S.ug.includes(g.id)?'해금됨':`연구 필요 ${g.c}P`}</span></div>${PT.map(k=>`<div class="sb"><span>${PTN[k]}</span><span class="bar"><i style="width:${g.w[k]/1.6*100}%;background:${PTC[k]}"></i></span><span class="n">×${g.w[k]}</span></div>`).join('')}</div>`).join('');
+ else if(bkTab==='플랫폼')body=PLAT.map(p=>{const st=S.y<p.from?`${p.from}년 출시 예정`:S.y>p.to?'단종':'판매 중';return`<div class="card${st==='단종'?' rdone':''}"><div class="hd"><b>${p.n}</b><span class="mute">${st}</span></div><p style="font-size:14px;margin:2px 0">${p.from}~${p.to>2050?'계속':p.to} · 라이선스 ${p.fee?fmt(p.fee):'무료'} · 지금 시장 규모 ${S.y>=p.from&&S.y<=p.to?Math.round(share(p,S.y)):'-'}</p><p class="mute" style="font-size:13px;margin:2px 0">잘 맞는 장르: ${p.lk.map(x=>G(x).n).join(', ')} · 어색한 장르: ${p.dk.map(x=>G(x).n).join(', ')}</p></div>`}).join('');
+ else body=`<p>직원은 1~2개의 특성을 갖고 입사해요. 팀 전체에 영향을 주는 특성도 있어요.</p>`+TRAITS.map(t=>{const who=S.staff.filter(s=>hasT(s,t.id)).map(s=>s.n);return`<div class="card"><div class="hd"><b><span class="tier" style="background:${t.c};margin:0">${t.n}</span></b><span class="mute">${who.length?'우리 회사: '+who.map(esc).join(', '):''}</span></div><p style="font-size:14px;margin:4px 0 0">${t.d}</p></div>`}).join('');
+ show(`<h2>도감</h2><div class="chips">${tabs.map(t=>chip(bkTab===t,t,`data-a="tab" data-v="${t}"`)).join('')}</div>${body}<div class="row"><button class="pb" data-a="x">닫기</button></div>`,b=>{if(b.dataset.a==='tab'){bkTab=b.dataset.v;menuBook()}},1);
+}
 let rkTab=null;
 function menuRank(back){
  const tabs=started&&!S.over?['업계 순위','온라인 랭킹','내 전적']:['온라인 랭킹','내 전적'];if(!tabs.includes(rkTab))rkTab=tabs[0];
@@ -643,7 +700,7 @@ function menuRank(back){
 function renderTop(){
  $('#sname').textContent=`${S.studio} · ${rank(S.fans)}`;$('#sDate').textContent=dateStr();
  $('#sMoney').innerHTML=`자금 <b>${fmt(S.money)}</b>`;$('#sMoney').classList.toggle('neg',S.money<0);
- {const sal=S.staff.reduce((a,s)=>a+salOf(s),0),rent=rentOf(),e=$('#sExp');e.innerHTML=`고정 지출 <b>월 ${fmt(sal+rent)}</b>`;{const pl=S.lastPL,el=$('#sPL');if(pl){const d=pl.i-pl.o;el.innerHTML=`지난달 손익 <b>${d>=0?'+':'-'}${fmt(Math.abs(d))}</b>`;el.classList.toggle('neg',d<0);el.title=`수입 ${fmt(pl.i)} · 지출 ${fmt(pl.o)}`}else{el.innerHTML='지난달 손익 <b>-</b>';el.classList.remove('neg')}}
+ {const sal=S.staff.reduce((a,s)=>a+salOf(s),0),rent=rentOf(),e=$('#sExp');e.innerHTML=`월 지출 <b>${fmt(sal+rent)}</b>`;{const pl=S.lastPL,el=$('#sPL');if(pl){const d=pl.i-pl.o;el.innerHTML=`지난달 <b>${d>=0?'+':'-'}${fmt(Math.abs(d))}</b>`;el.classList.toggle('neg',d<0);el.title=`지난달 손익 — 수입 ${fmt(pl.i)} · 지출 ${fmt(pl.o)}`}else{el.innerHTML='지난달 <b>-</b>';el.classList.remove('neg')}}
  e.title=`월급 ${fmt(sal)} + 월세 ${fmt(OFFR[S.office-1])} + 시설 유지비 ${fmt(facUp())}`}
  $('#sFans').innerHTML=`팬 <b>${fmtN(S.fans)}</b>`;$('#sRp').innerHTML=`연구 <b>${Math.floor(S.rp)}</b>`;
 }
@@ -671,6 +728,7 @@ function renderAll(){if(!S)return;renderTop();renderProj();renderGames()}
 
 /* ---------- 도트 그래픽 ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d'),VW=240,VH=135;cx.imageSmoothingEnabled=false;
+let party=0,conf=[];function confetti(n){for(let i=0;i<n;i++)conf.push({x:rnd(0,240),y:rnd(-60,0),v:rnd(.3,.9),w:rnd(-.3,.3),c:pick(['#ffcc33','#ff5c8a','#5ce1b0','#6fb6ff','#ff7ac8','#fff'])})}
 let bubbles=[],tA=0,catX=40,catD=1;
 const px=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(x|0,y|0,w,h)};
 const DG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001010010','8':'111101111101111','9':'111101111001111','+':'000010111010000','-':'000000111000000'};
@@ -705,7 +763,7 @@ function draw(){
  sl.forEach(([x,y],i)=>{
   const s=S.staff[i];
   px(x-5,y-6,10,6,'#2b2a3a');
-  if(s){const blink=(tA+i*37)%200<6,top=y-9;
+  if(s){const blink=(tA+i*37)%200<6,top=y-9-(party>0&&((tA>>3)+i)%2?2:0);
    BODY.forEach((row,r)=>{for(let c=0;c<8;c++){const ch=row[c];if(ch==='.')continue;px(x-4+c,top+r,1,1,ch==='h'?s.hair:ch==='s'?s.skin:ch==='c'?s.shirt:blink?s.skin:'#1a1630')}});
    if(s.sta<15){const zy=top-4-((tA>>4)%3);px(x+4,zy,3,1,'#fff');px(x+5,zy+1,1,1,'#fff');px(x+4,zy+2,3,1,'#fff')}}
   px(x-12,y,24,3,'#c08a55');px(x-12,y,24,1,'#e0b07a');px(x-11,y+3,22,8,'#8a5a3a');px(x-11,y+3,22,1,'#6b442a');px(x-12,y+11,24,2,'rgba(0,0,0,.3)');
@@ -715,6 +773,7 @@ function draw(){
   if(s&&!working&&(tA+i*90)%400<80){px(x-3,y-17,9,5,'#f3eeff');px(x-2,y-15,1,1,'#1a1630');px(x+1,y-15,1,1,'#1a1630');px(x+4,y-15,1,1,'#1a1630')}
  });
  if(S.cat){if(spd&&!open)catX+=.25*catD;if(catX>225||catX<12)catD*=-1;const x=catX|0,y=128,lg=(tA>>3)%2;px(x,y,7,3,'#f0a050');px(catD>0?x+5:x-2,y-3,4,4,'#f0a050');px(catD>0?x+5:x-2,y-4,1,1,'#f0a050');px(catD>0?x+8:x+1,y-4,1,1,'#f0a050');px(catD>0?x-2:x+7,y-2,2,1,'#f0a050');px(x+1,y+3,1,1+lg,'#c97a3a');px(x+5,y+3,1,2-lg,'#c97a3a')}
+ if(party>0)party--;conf=conf.filter(c=>{c.y+=c.v;c.x+=c.w+Math.sin((tA+c.y)/9)*.2;px(c.x,c.y,2,2,c.c);return c.y<135});
  bubbles=bubbles.filter(b=>{b.t++;if(b.t>70)return false;const y=b.y-b.t*.25,w=b.v.length*4+3;cx.globalAlpha=b.t>50?(70-b.t)/20:1;px(b.x-1,y-1,w,7,'#0f0d1c');px(b.x-1,y-1,w,1,b.c);txt(b.v,b.x+1,y,b.c);cx.globalAlpha=1;return true});
 }
 
@@ -729,7 +788,7 @@ function setSpd(v){spd=v;document.querySelectorAll('.spd .pb').forEach(b=>b.setA
 let prevSpd=1;
 document.querySelector('.spd').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){if(+b.dataset.s)prevSpd=+b.dataset.s;setSpd(+b.dataset.s)}});
 $('#auto').addEventListener('click',()=>{if(!S)return;S.auto=!S.auto;$('#auto').setAttribute('aria-pressed',S.auto);log(S.auto?'자동 선택 켜짐: 이벤트를 알아서 고릅니다':'자동 선택 꺼짐','sys')});
-const MENU={rank:()=>menuRank(),new:()=>menuNew(),con:menuCon,hire:menuHire,staff:()=>{fireArm=-1;menuStaff()},res:menuRes,office:menuOffice};
+const MENU={book:menuBook,rank:()=>menuRank(),new:()=>menuNew(),con:menuCon,hire:menuHire,staff:()=>{fireArm=-1;menuStaff()},res:menuRes,office:menuOffice};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&started&&!open&&!S.over)MENU[b.dataset.m]()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&open&&curEsc){closeM();return}
@@ -738,12 +797,12 @@ document.addEventListener('keydown',e=>{
  if(e.key==='1')setSpd(1);if(e.key==='2')setSpd(2);if(e.key==='3')setSpd(4);
 });
 
-function begin(st){S=st;started=true;$('#start').hidden=true;$('#auto').setAttribute('aria-pressed',!!S.auto);setSpd(1);renderAll();renderLog()}
+function begin(st){S=st;started=true;setTimeout(()=>{if(!S.games.length&&S.y===START&&S.w===0)tip('start','차고에서 GOTY까지에 오신 걸 환영해요',`<p>목표는 <b>2010년까지 20년</b> 동안 회사를 키워 <b>올해의 게임</b>과 <b>명예의 전당(36점 이상)</b>을 노리는 거예요.</p><p>시간은 실시간으로 흘러요. 위쪽 <b>❚❚ ▶ ▶▶ ▶▶▶</b> 버튼(키보드 스페이스·1~3)으로 멈추거나 빠르게 돌릴 수 있어요. 메뉴를 여는 동안에는 시간이 멈춰요.</p><p>먼저 아래 <b>새 게임</b>으로 첫 작품을 만들거나, 돈이 부족하면 <b>외주</b>로 버텨 보세요. <b>자동 선택</b>을 켜면 중간 이벤트를 알아서 골라 줘요.</p>`)},50);$('#start').hidden=true;$('#auto').setAttribute('aria-pressed',!!S.auto);setSpd(1);renderAll();renderLog()}
 const saved=load();if(saved)$('#cont').hidden=false;
-S=newState('');S.staff.push({id:0,n:'대표',role:'',pos:-1,tier:-1,yrs:0,games:0,st:{P:20,C:20,G:20,S:20},sta:100,sal:0,hair:'#2b1d14',shirt:'#ffcc33',skin:'#f5c9a0'},mkStaff());
+S=newState('');S.staff.push({id:0,n:'대표',role:'',pos:-1,tier:-1,yrs:0,games:0,tr:['learner'],st:{P:20,C:20,G:20,S:20},sta:100,sal:0,hair:'#2b1d14',shirt:'#ffcc33',skin:'#f5c9a0'},mkStaff());
 $('#begin').addEventListener('click',()=>{
- const name=$('#stName').value.trim()||'도트 스튜디오',st=newState(name);S=st;
- st.staff.push({id:0,n:'대표',role:'',pos:-1,tier:-1,yrs:0,games:0,st:{P:20,C:20,G:20,S:20},sta:100,sal:0,hair:'#2b1d14',shirt:'#ffcc33',skin:'#f5c9a0'});
+ const name=$('#stName').value.trim()||'도트 스튜디오',st=newState(name);S=st;st.tut=$('#tutChk').checked?1:0;
+ st.staff.push({id:0,n:'대표',role:'',pos:-1,tier:-1,yrs:0,games:0,tr:['learner'],st:{P:20,C:20,G:20,S:20},sta:100,sal:0,hair:'#2b1d14',shirt:'#ffcc33',skin:'#f5c9a0'});
  st.cand=[mkStaff(),mkStaff(),mkStaff()];st.offers=mkOffers();st.trend=newTrend();
  moment(`「${name}」 차고에서 창업`);begin(st);
  log(`「${name}」 창업! 자금 400만으로 시작합니다. 먼저 직원을 뽑거나 첫 게임을 기획해 보세요.`,'sys');
