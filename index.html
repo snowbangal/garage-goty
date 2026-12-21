@@ -1394,10 +1394,11 @@ const TRID={'체력왕':'tough','버그 장인':'debug','완벽주의자':'perfe
 if(GD)for(const t of GD.traits){const id=TRID[t.n];if(!id)continue;const ex=TRAITS.find(x=>x.id===id);if(ex){ex.d=t.d;continue}
  const k=String(t.k||'');TRAITS.push({id,n:t.n,d:t.d,x:1,c:k.includes('셀럽')?'linear-gradient(90deg,#ffcc33,#ff7ac8)':k.includes('히든')?'#5caad6':['bugmk','back','drift','bird','whim'].includes(id)?'#ff5c8a':'#4fb0a0'})}
 const TROPHY='<svg class="troph" width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c98f00" d="M3 2h10v1H3zM2 3h2v3H2zM12 3h2v3h-2zM3 6h1v1H3zM12 6h1v1h-1zM6 10h4v2H6zM4 13h8v2H4z"/><path fill="#ffcc33" d="M4 3h8v4H4zM5 7h6v2H5zM7 9h2v1H7zM5 12h6v1H5z"/><path fill="#fff6c0" d="M5 4h1v2H5z"/></svg>';
-const RKEY='garage-goty-records',VER='v1.77.1';
+const RKEY='garage-goty-records',VER='v1.78';
 addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;const a=t.getAttribute('src')||'',a0=t.dataset.os||a;if(!/^(icons|scenes|cards)\//.test(a0))return;if(!t.dataset.rt){t.dataset.rt='1';t.dataset.os=a;t.src=a.replace(/^(icons|scenes|cards)\//,'');return}const fb=t.dataset.fb;if(fb){t.replaceWith(document.createTextNode(fb))}else if(/^scenes\//.test(a0)){const p=t.closest('.scn');if(p)p.remove();else t.remove()}else if(/^cards\//.test(a0)){t.style.display='none'}else if(/^icons\//.test(a0)){try{const k=Object.keys(EMI).find(x=>a0.endsWith('/'+EMI[x]+'.png'));if(k){const sp=document.createElement('span');sp.textContent=k;sp.style.cssText='font-size:1.4em;line-height:1';t.replaceWith(sp)}else t.style.visibility='hidden'}catch(_){t.style.visibility='hidden'}}},true);
 function scn(k){return`<div class="scn"><img src="scenes/${k}.png" alt=""></div>`}
 const CHANGES=[
+['v1.78','2026.12.22','후반 개편: 2006년부터 장르 두 개를 섞는 장르 융합, 시대 충격 5종(장르 융합 시대·패키지 시장 붕괴·인디 붐·스트리머 시대·구독 서비스)으로 시장이 영구히 바뀜, 1995년 후계자 등장과 성향 육성·2007년 경영권 이양, 2006년부터 설정에서 은퇴하고 정산, 난이도별 소문 정확도·식상함·버그·유행 편승 감점 차이'],
 ['v1.77.1','2026.12.22','게임일보에 소식이 없을 때 글씨도 신문 색으로 나오게 고쳤어요'],
 ['v1.77','2026.12.22','게임일보·소식 개편: 소식에 그 시대 게임 화면 그림(장르 21종 × 4시대), 게임일보가 시대마다 신문 → 인터넷판 → 모바일 앱으로 바뀌고 1면 머리기사·순위·호수 추가'],
 ['v1.76.5','2026.12.22','도스 시대 사내 메신저를 초록 터미널 느낌으로 바꿨어요'],
@@ -1901,7 +1902,7 @@ function idleWeek(){if(S.proj||S.contract||S.tut&&S.tq>=0&&S.tq<CO.length){S.idl
  if(S.idleW===132){log('곧 문을 닫아요! 게임을 기획하거나 외주를 받아 주세요.','bad');sfx('bad');if(typeof toast==='function')toast(tr('활동이 없어 곧 문을 닫아요'))}
  if(S.idleW>=144){S.idleEnd=1;log('3년 동안 아무 활동이 없어 회사가 문을 닫았어요.','bad');ending('broke')}}
 function monthEnd(){
- bizMonth();traitMonth();oplMonth();
+ bizMonth();shkMonth();traitMonth();oplMonth();
  {S.hf=Math.round((S.hf||0)*.995);S.tf=Math.round((S.tf||0)*.92);const df=Math.min(S.tf,Math.round(S.hf*.02));S.tf-=df;S.hf=Math.min(S.hf,Math.round(S.fans*.15));S.tf=Math.min(S.tf,Math.round(S.fans*.25));const tR=S.tf/Math.max(1,S.fans);if(tR>.03){allStr(Math.min(4,tR*50));if(tR>.06)log('악성팬들의 악플에 직원들이 시달리고 있어요','bad')}}
  if((S.subc||0)>=3&&S.fans>0){const f=Math.round(S.fans*Math.min(.06,.015*(S.subc-2)));if(f>0){S.fans-=f;log(`"외주 전문 회사" 이미지 때문에 팬이 떠나요. 팬 -${fmtN(f)}`,'bad')}}
  S.staff.forEach(s=>s.sal=salOf(s));const sal=S.staff.reduce((a,s)=>a+s.sal,0)+(S.nabi?S.nabi.sal||1:0),rent=rentOf();const lp=S.loan?S.loan.pay:0;{const af=advFee();S.money-=sal+rent+lp+af;txSpend(sal+rent+lp+af);TX().rent+=rent-facUp()}S.lastPL={i:Math.round(S.mIn||0),o:sal+rent+lp+teamSal()};if(S.loan){S.loan.m--;log(`대출 상환 -${fmt(lp)} (남은 횟수 ${S.loan.m})`);if(S.loan.m<=0){S.loan=null;log('대출을 모두 갚았다','good')}}if(hasS('esports'))S.fans+=Math.round(S.fans*.005);S.mIn=0;log(`고정 지출 -${fmt(sal+rent)} (월급 ${fmt(sal)} · 월세·시설 ${fmt(rent)})`);if(hasF('museum')){const f=Math.round(300+Math.min(S.fans*.01,5000));S.fans+=f}
@@ -1954,6 +1955,7 @@ function yearEnd(){
  PLAT.filter(p=>p.from===S.y&&!p.own).forEach(p=>log(`신형 플랫폼 「${p.n}」 출시! 라이선스 ${fmt(p.fee)}${plOK(p)?'':' (연구소에서 개발 키트를 연구하면 낼 수 있어요)'}`,'sys'));
  PLAT.filter(p=>p.to===S.y-1&&plOK(p)).forEach(p=>log(p.own?`우리 게임기 「${p.n}」 단종. 경영 → 자체 플랫폼에서 후속기를 만들 수 있어요`:`「${p.n}」 단종. 더 이상 개발할 수 없다`,'sys'));
  {const er=ERA.find(e=>e.y===S.y);if(er)fireEra(er)}
+ {const sh=SHOCK.find(e=>e.y===S.y);if(sh)fireEra(sh)}sucYear();
 }
 function tpFeed(p){const g=G(p.g),sw=PT.reduce((a,k)=>a+g.w[k],0),tot=PT.reduce((a,k)=>a+p.pts[k],0);if(tot<1)return[];
  const r=k=>p.pts[k]/Math.max(.01,g.w[k]/sw*tot),imp=PT.filter(k=>g.w[k]/sw>=.15),hi=imp.reduce((a,k)=>r(k)>r(a)?k:a,imp[0]),lo=imp.reduce((a,k)=>r(k)<r(a)?k:a,imp[0]),L=[];
@@ -1972,28 +1974,31 @@ function release(){
  const p=S.proj;S.proj=null;
  if(S.polish){for(const k of PT)p.pts[k]*=1.1;S.polish=0}
  const g=G(p.g),sc=SCALE[p.scale],pl=P(p.p),yi=S.y-START,key=p.g+'|'+p.t,c=S.compat[key],notes=[];
- let Q=0;for(const k of PT)Q+=p.pts[k]*g.w[k];const Q0=Math.max(1,Q),shr=k=>p.pts[k]*g.w[k]/Q0;
+ const gw=hybW(p);let Q=0;for(const k of PT)Q+=p.pts[k]*gw[k];const Q0=Math.max(1,Q),shr=k=>p.pts[k]*gw[k]/Q0;
  Q*=[0,.7,1,1.25][c];notes.push(`장르·테마 궁합: ${['','별로…','무난함','최고!'][c]}`);
+ if(p.g2){const hc=hybC(p.g,p.g2),rb=S.suc&&S.suc.ceo&&S.suc.tr==='reb',hm=rb?[0,.9,1.08,1.4][hc]:HYM[hc];Q*=hm;notes.push(`장르 융합 ${G(p.g).n}+${G(p.g2).n}: ${['','안 어울렸다…','그럭저럭','최고의 조합!'][hc]}${rb?' (반항아 대표의 감각)':''}`);S.hyk=S.hyk||{};const hk=hKey(p.g,p.g2);if(!S.games.some(x=>x.g2&&hKey(x.g,x.g2)===hk)){Q*=1.06;notes.push('처음 시도하는 융합이라 신선하다')}S.hyk[hk]=hc}
+ else if(S.y>=2010&&p.seq==null){Q*=.96;notes.push('요즘 게이머들은 새로운 장르 조합에 목말라 있다')}
  if(pl.lk.includes(p.g)){Q*=1.1;notes.push(`${jo(pl.n,'과','와')} ${g.n} 장르는 잘 어울린다`)}
  if(pl.dk.includes(p.g)){Q*=.88;notes.push(`${pl.n}에서 ${g.n} 장르는 조금 어색하다`)}
- const tr=S.trend&&(S.trend.id===p.g||S.trend.id===p.t);if(tr){Q*=has('trend')?1.2:1.1;notes.push(`유행(${S.trend.n})을 탔다${has('trend')?' (트렌드 분석 효과)':''}`)}
+ const tr=S.trend&&(S.trend.id===p.g||S.trend.id===p.t||(p.g2&&S.trend.id===p.g2));if(tr){Q*=has('trend')?1.2:1.1;notes.push(`유행(${S.trend.n})을 탔다${has('trend')?' (트렌드 분석 효과)':''}`)}
  if(has('gfx3d')&&['pq','nx'].includes(p.p)){Q*=1.05;notes.push('3D 그래픽이 돋보였다')}
  const orig=p.seq!=null?S.games[p.seq]:null;if(orig){notes.push(`「${orig.name}」의 속편. 전작 팬들이 목 빠지게 기다렸다`);if(orig.score>=95)notes.push('전작이 걸작이라 기대치가 하늘을 찌른다');if((orig.sn||1)>=2)notes.push(`시리즈 ${(orig.sn||1)+1}번째 작품이라 식상하다는 평도 있다`)}
- const RG=S.games.filter(g=>!g.sub).slice(-8),last=orig?null:RG.slice(-1)[0];if(last&&last.g===p.g&&last.t===p.t){Q*=.7;notes.push('직전 작품과 똑같은 조합이라 식상하다는 평')}else if(last&&last.g===p.g){Q*=.85;notes.push('직전 작품과 같은 장르라 신선함이 덜하다')}else if(last&&last.t===p.t){Q*=.93;notes.push('직전 작품과 비슷해서 신선함이 덜하다')}
- if(!orig){const n=RG.filter(x=>x.g===p.g).length;if(n>=2){const fm=Math.max(.6,1-.06*n);Q*=fm;notes.push(`요즘 ${g.n} 게임을 너무 자주 내서 게이머들이 질려 한다`)}
+ const RG=S.games.filter(g=>!g.sub).slice(-8),last=orig?null:RG.slice(-1)[0];if(last&&last.g===p.g&&last.t===p.t&&!p.g2){Q*=fatM(.7);notes.push('직전 작품과 똑같은 조합이라 식상하다는 평')}else if(last&&last.g===p.g&&last.g2===p.g2){Q*=fatM(.85);notes.push('직전 작품과 같은 장르라 신선함이 덜하다')}else if(last&&last.t===p.t){Q*=fatM(.93);notes.push('직전 작품과 비슷해서 신선함이 덜하다')}
+ if(!orig){const n=RG.filter(x=>x.g===p.g).length;if(n>=2){const fm=fatM(Math.max(.6,1-.06*n));Q*=fm;notes.push(`요즘 ${g.n} 게임을 너무 자주 내서 게이머들이 질려 한다`)}
   if(!S.games.some(x=>!x.sub&&x.g===p.g)){Q*=1.07;notes.push(`우리 회사의 첫 ${g.n} 게임이라 신선하다`)}}
- const bugs=Math.round(p.bugs);Q/=1+bugs*.03;if(bugs>0)notes.push(`출시 당시 버그 ${bugs}개`);
- {let ab=0,pm=1;const trg=isTrG(p.g)||isTrT(p.t);if(trg){const n=T(p.t).n;if(R()<.15){ab-=ri(8,10);notes.push(`유행 편승작이라는 혹평 (${ab}점)`)}else{const v=ri(5,8);ab+=v;notes.push(`유행하는 ${isTrG(p.g)?g.n+' 장르':n+' 테마'}라서 가산점 +${v}점`)}}
+ const bugs=Math.round(p.bugs);Q/=1+bugs*.03*dfBug();if(bugs>0)notes.push(`출시 당시 버그 ${bugs}개`);
+ {let ab=0,pm=1;const trg=isTrG(p.g)||isTrT(p.t);if(trg){const n=T(p.t).n;if(R()<(S.suc&&S.suc.ceo&&S.suc.tr==='reb'?0:dfBack())){ab-=ri(8,10);notes.push(`유행 편승작이라는 혹평 (${ab}점)`)}else{const v=ri(5,8);ab+=v;notes.push(`유행하는 ${isTrG(p.g)?g.n+' 장르':n+' 테마'}라서 가산점 +${v}점`)}}
   const ph=plPhase(pl);if(ph===0){ab-=4;notes.push(p.p==='pc'&&S.y<=1995?'아직 집집마다 PC가 보급되지 않아 이용자가 적다 (-4점)':`${jo(pl.n,'은','는')} 아직 보급 초기라 이용자가 적다 (-4점)`)}else if(ph===1){const v=isTrP(p.p)?6:3;ab+=v;notes.push(`${pl.n} 전성기에 딱 맞춰 냈다 (+${v}점)`)}else{const rc=ph===3?.15:.1;if(R()<rc){ab+=6;pm=ph===3?.8:1;notes.push(`레트로 감성을 자극했다!`)}else{const v=ph===3?8:4;ab-=v;pm=ph===3?.35:.8;notes.push(ph===3?`${jo(pl.n,'은','는')} 단종된 지 오래라 아무도 안 쓴다 (-${v}점)`:`${pl.n} 이용자가 줄어드는 중이다 (-${v}점)`)}}
   {const tR=(S.tf||0)/Math.max(1,S.fans);if(tR>.03&&R()<Math.min(.6,tR*8)){const v=ri(2,5);ab-=v;notes.push(`악성팬의 별점 테러 (-${v}점)`)}}
   if(S.staff.some(x=>hasT(x,'lvision'))){ab+=2;notes.push('비전가의 안목이 평론가를 사로잡았다')}
+  ab+=shkScore(p,notes);
   p.ab=ab;p.pm=pm}
  const Tg=DF().tg*200*1.22**Math.min(yi,6)*1.16**clamp(yi-6,0,13)*1.025**Math.max(0,yi-19)*sc.t*(1+S.games.filter(g=>!g.sub).length*.01)*(1+Math.log10(1+Math.min(S.fans,3000000)/20000)*.55)*(orig?1.08*(1+.08*((orig.sn||1)-1))*(orig.score>=95?1.08:1):1);
  const Tg2=Tg*(1+BAL.tgBoost*Math.max(0,1-yi/BAL.tgYears));
  const scM=trScM(p,tr,notes);
  const s100=100*(1-Math.exp(-1.6*Q/Tg2)),perf=bugs===0&&s100>=94,critics=CRK.map(k=>{const m=k==='bug'?clamp(1.07-bugs*.025,.7,1.07):clamp(1+.6*(shr(k)-.25),.86,1.1);const raw=s100*m*scM+rnd(-4,4)+(S.nsc||0)+(perf?3:0)+(p.tb||0)+(p.ab||0);return clamp(Math.round(raw>85?85+(raw-85)*.5:raw),5,100)}),score=Math.round(critics.reduce((a,b)=>a+b)/critics.length);
  const INF=(S.infl||[]).map(id=>INFL.find(x=>x.id===id)).filter(Boolean),infM=INF.reduce((a,x)=>a*x.m(score,p.g),1);
- const units=Math.round(Math.min(1,BAL.mk0+BAL.mkS*yi)*(DF().sale||1)*infM*natM()*share(pl,S.y)*(pl.own?1.2:1)*170*sc3(score)*sc.sale*(1+Math.log10(1+S.fans/5000)*.4)*(S.mkt||1)*(hasS('global')?1.2:1)*(has('live')?1.2:1)*(tr?1.2:1)*(has('mkt')?1.2:1)*(has('online')?1.25:1)*(p.p==='sp'&&has('mobile')?1.4:1)*(orig?1+orig.score/80:1)*eraSale(p.p)*(S.excl?.85:1)*(S.clash||1)*(S.nm||[]).reduce((a,x)=>a*x[0],1)*(p.pm||1)*(S.staff.some(x=>hasT(x,'lhype'))?1.25:1)*trUM()*(S.nb||1)*(1+Math.min(.3,(S.hf||0)/Math.max(1,S.fans)*3)));
+ const units=Math.round(Math.min(1,BAL.mk0+BAL.mkS*yi)*(DF().sale||1)*infM*natM()*share(pl,S.y)*(pl.own?1.2:1)*170*sc3(score)*sc.sale*(1+Math.log10(1+S.fans/5000)*.4)*(S.mkt||1)*(hasS('global')?1.2:1)*(has('live')?1.2:1)*(tr?1.2:1)*(has('mkt')?1.2:1)*(has('online')?1.25:1)*(p.p==='sp'&&has('mobile')?1.4:1)*(orig?1+orig.score/80:1)*eraSale(p.p)*(S.excl?.85:1)*(S.clash||1)*(S.nm||[]).reduce((a,x)=>a*x[0],1)*(p.pm||1)*(S.staff.some(x=>hasT(x,'lhype'))?1.25:1)*trUM()*(S.nb||1)*(1+Math.min(.3,(S.hf||0)/Math.max(1,S.fans)*3))*shkSale(p,score,notes));
  if((S.hf||0)/Math.max(1,S.fans)>.01)notes.push('극성팬들이 첫 주에 몰려들었다');
  if(S.staff.some(x=>hasT(x,'lhype')))notes.push('레전더리 개발자 참여! 이름값을 톡톡히 했다');
  if(perf)notes.push('버그 0개 달성! 평론가들이 감탄했다');
@@ -2007,7 +2012,7 @@ function release(){
  if(S.clash){notes.push('라이벌 대작이랑 맞붙어서 판매가 줄었다');S.clash=0}
  if(S.nm&&S.nm.length){for(const [m,n] of S.nm)notes.push(n);S.nm=[]}
  {const pv=S.games.filter(x=>!x.sub).slice(-3),pa=pv.length>=2?pv.reduce((a,x)=>a+x.score,0)/pv.length:0;if(pa&&score<pa-8&&S.fans>2000){const lost=Math.round(S.fans*Math.min(.18,(pa-score)*.006)*DF().fan);S.fans-=lost;notes.push(`기대에 못 미쳐 팬 ${fmtN(lost)}명이 떠났다`);log(`「${p.name}」 실망한 팬 ${fmtN(lost)}명이 떠났다`,'bad')}}
- const gm={name:p.name,g:p.g,t:p.t,p:p.p,scale:p.scale,y:S.y,critics,score,units,sold:0,rev:0,wk:0,cut:S.invest?.2:S.vc>0?.15:0,sn:orig?(orig.sn||1)+1:1,lb:(TH('stardir')?1.3:1)*(TH('jacket')?1.2:1),rm:(TH('seller')?1.15:1)*(TH('mono')?1.3:1),fm:TH('fandom')?1.2:1};if(S.nb&&S.nb!==1)notes.push('카드 효과를 봤다');if(S.nsc)notes.push('행운의 부적이 효과를 냈다');S.nb=1;S.nsc=0;if(TH('mono'))S.rv=S.rv.map(v=>Math.round(v*.992));
+ const gm={name:p.name,g:p.g,g2:p.g2||undefined,t:p.t,p:p.p,scale:p.scale,y:S.y,critics,score,units,sold:0,rev:0,wk:0,cut:S.invest?.2:S.vc>0?.15:0,sn:orig?(orig.sn||1)+1:1,lb:(TH('stardir')?1.3:1)*(TH('jacket')?1.2:1),rm:(TH('seller')?1.15:1)*(TH('mono')?1.3:1),fm:TH('fandom')?1.2:1};if(S.nb&&S.nb!==1)notes.push('카드 효과를 봤다');if(S.nsc)notes.push('행운의 부적이 효과를 냈다');S.nb=1;S.nsc=0;if(TH('mono'))S.rv=S.rv.map(v=>Math.round(v*.992));
  {const F=Math.max(1,S.fans);S.hf=S.hf||0;S.tf=S.tf||0;if(score<55){const t=Math.round(F*(55-score)*.0012);S.tf+=t;notes.push(`실망한 팬 일부가 악성팬이 됐다 (+${fmtN(t)}명)`)}if((p.ab||0)<0)S.tf+=Math.round(F*.01);if(orig&&orig.score-score>=10&&S.hf>0){const mv=Math.round(S.hf*.2);S.hf-=mv;S.tf+=mv;notes.push(`전작을 사랑한 극성팬 ${fmtN(mv)}명이 등을 돌렸다`)}}if(!S.invest&&S.vc>0)S.vc--;
  sfx('review',score);party=score>=90?360:score>=75?240:score>=55?120:0;if(party)confetti(score>=90?90:score>=75?60:30);
  if(S.bg==='press'&&S.games.length===0)gm.units=Math.round(gm.units*1.5);
@@ -2159,7 +2164,7 @@ const CTX={dev:()=>!!S.proj,crunch:()=>!!(S.proj&&(S.proj.ph===2||S.ot>0)),con:(
  poor:()=>S.money<mexp()*2,rich:()=>S.money>mexp()*12,hit:()=>{const g=lastG();return!!g&&g.wk<12&&g.score>=78},flop:()=>{const g=lastG();return!!g&&g.wk<12&&g.score<58},rel:()=>{const g=lastG();return!!g&&g.wk<6},
  idle:()=>!S.proj&&!S.contract,summer:()=>S.w>=20&&S.w<=32,winter:()=>S.w>=44||S.w<=6,big:()=>S.staff.length>=6,small:()=>S.office<=2,fans:()=>S.fans>=50000,hfan:()=>(S.hf||0)/Math.max(1,S.fans)>=.03,tfan:()=>(S.tf||0)/Math.max(1,S.fans)>=.02};
 const ETAG={'엄마의 기습 방문':'small','교수님의 방문':'small','건물주의 방문':'small poor','엔젤 투자자의 방문':'poor','야식 배달':'tired crunch stress','옆집 이웃의 방문':'small crunch','키보드에 커피를 쏟음':'dev','에어컨 고장':'summer','빌드 서버 다운':'dev crunch','바퀴벌레 출몰':'small','크런치 폭로':'crunch stress','출시일 대참사':'rel','소스코드 유출':'dev','스피드런 화제':'hit','리뷰 폭탄':'flop rel','소송 협박':'rich','게임쇼 시연 사고':'dev','팬 모드 대박':'hit fans','인디 대박 신화':'rich','버그 제보 폭주':'rel flop','인기 스트리머의 방송':'rel hit','직원의 결혼식':'big','해외 진출 제안':'hit rich','대학 특강 초청':'hit','정전':'dev summer','게임 대회 후원':'rich fans','영감의 순간':'dev idle','팬아트 공모전':'fans hit','세무 조사':'rich','이웃의 민원':'small crunch','사이드 프로젝트':'idle stress','라이벌 대작과 출시 시기 충돌':'dev','커뮤니티 논란':'fans flop','야근 제안':'dev crunch','게임 잡지 인터뷰':'hit fans','투자 제안':'poor','게임쇼 초대':'hit','번아웃 조짐':'stress tired crunch','경쟁작 발표':'dev','사무실에 고양이가':'stress','컴퓨터 고장':'dev','스카우트 제의':'stress','불법 복제 기승':'rel','팬레터':'hit rel'};
-EV.forEach(e=>{if(!e.tg&&ETAG[e.t])e.tg=ETAG[e.t]});window.__dbg=Object.assign(window.__dbg||{},{EV});Object.defineProperty(window.__dbg,'S',{get:()=>S,configurable:true});
+EV.forEach(e=>{if(!e.tg&&ETAG[e.t])e.tg=ETAG[e.t]});window.__dbg=Object.assign(window.__dbg||{},{EV});Object.defineProperty(window.__dbg,'S',{get:()=>S,configurable:true});window.__dbg.F=()=>({pick,plAct,share,SCALE,hybOn,START,END});
 const EVHARD=['poor','rich','hit','flop','rel','tired','stress','crunch','dev','con','idle'],ctxOK=e=>{if(!e.tg)return true;const h=e.tg.split(' ').filter(t=>EVHARD.includes(t));return!h.length||h.some(t=>CTX[t]())};
 const ctxM=e=>{if(!e.tg)return 1;let m=1;for(const t of e.tg.split(' '))if(CTX[t]&&CTX[t]())m*=3.5;return m>1?Math.min(m,10):.6};
 const evW=e=>(typeof e.w==='function'?e.w():e.w||1)*ctxM(e);
@@ -2210,7 +2215,7 @@ const stCap=()=>Math.round(((16+(S.y-START)*3)*4.3*1.6+4)*1.1+20),capSt=x=>{cons
 const absW=()=>(S.y-START)*48+S.w,hrrCost=n=>n?Math.round(25*(1+(S.y-START)*.15)*[0,1,2,4,7][n]*(TH('net')?.7:1)):0;
 let hrrAsk=null;const FIREMIN=48,tenM=s=>Math.floor((absW()-(s.hw??absW()))/4),sevOf=s=>Math.round(salOf(s)*(1+tenM(s)/12));
 const AUGN=['장르','테마','플랫폼','규모·제목'],AUGQ=['어떤 장르로 만들까요?','어떤 테마로 할까요?','어느 플랫폼으로 낼까요?'];
-function rumor(k){S.rmr=S.rmr||{};if(S.rmr[k]==null){const acc=has('survey')?.95:.8,c=S.compat[k];S.rmr[k]=R()<acc?c:pick([1,2,3].filter(x=>x!==c))}return S.rmr[k]}
+function rumor(k){S.rmr=S.rmr||{};if(S.rmr[k]==null){const acc=dfAcc(),c=S.compat[k];S.rmr[k]=R()<acc?c:pick([1,2,3].filter(x=>x!==c))}return S.rmr[k]}
 const cmpI=(g,t)=>{const k=g+'|'+t,kn=S.known[k];return kn?{v:kn,sure:1}:{v:rumor(k),sure:0}};
 function pickW(arr,wf,n){const a=[...arr],out=[];while(out.length<n&&a.length){const tw=a.reduce((x,y)=>x+wf(y),0);let r=R()*tw,i=0;for(;i<a.length-1;i++){r-=wf(a[i]);if(r<=0)break}out.push(a.splice(i,1)[0])}return out}
 function augCards(sel,st){
@@ -2286,16 +2291,18 @@ function menuNew(sel){
     if(a==='rr'){if(S.money<cost)return;if(cost){S.money-=cost;renderTop()}sel.rrn++;sel.cards[st]=augCards(sel,st);if(st===1)sel.tc[sel.g]=sel.cards[1];if(st===2)sel.pc[sel.g]=sel.cards[2];sfx('click');menuNew(sel);return}
     if(a==='o'){const cd=cs[+b.dataset.i];
      if(cd.k==='q'){const o=S.games[cd.id],m=o.name.match(/^(.*?)\s*(\d+)$/);sel.seq=cd.id;sel.g=o.g;sel.t=o.t;sel.name=m?`${m[1]} ${+m[2]+1}`:o.name+' 2';sel.ed=1;sel.st=2;delete sel.cards[2]}
-     else{if(cd.k==='g'){if(sel.g!==cd.id||sel.seq>=0){delete sel.cards[1];delete sel.cards[2];if(sel.seq>=0){sel.ed=0;sel.name=''}}sel.g=cd.id;sel.seq=-1}if(cd.k==='t')sel.t=cd.id;if(cd.k==='p')sel.p=cd.id;sel.st=st+1}
+     else{if(cd.k==='g'){if(sel.g!==cd.id||sel.seq>=0){delete sel.cards[1];delete sel.cards[2];delete sel.hc;sel.g2=null;if(sel.seq>=0){sel.ed=0;sel.name=''}}sel.g=cd.id;sel.seq=-1}if(cd.k==='t')sel.t=cd.id;if(cd.k==='p')sel.p=cd.id;sel.st=st+1}
      sfx('coin');menuNew(sel)}});
   return}
  {const tut=S.tut&&S.tq>=0&&S.tq<CO.length,x=SCALE[sel.s],p0=P(sel.p);if(tut&&((S.ch!=='solo'&&S.staff.length<x.need)||S.office<x.of||S.money<Math.round(x.cost*(1+(S.y-START)*.1))+(p0.fee||0)))sel.s=0}
- const sc=SCALE[sel.s],pl=P(sel.p),cost=Math.round(sc.cost*(1+(S.y-START)*.1))+pl.fee,ci=cmpI(sel.g,sel.t);
+ const hyOK=hybOn()&&sel.seq<0;if(!hyOK)sel.g2=null;if(hyOK&&!sel.hc)sel.hc=hybCands(sel);
+ const sc=SCALE[sel.s],pl=P(sel.p),cost=Math.round(sc.cost*(1+(S.y-START)*.1)*(sel.g2?1.15:1))+pl.fee,ci=cmpI(sel.g,sel.t);
  if(!sel.ed&&!sel.name){sel.name=tr(pick(TW[T(sel.t).n]))+(LANG==='ja'||LANG==='zh'?'':' ')+tr(pick(GW[sel.g]));sel.rn=sel.name}
  const blk=S.ch!=='solo'&&S.staff.length<sc.need?`직원이 ${sc.need}명 이상 필요해요`:S.office<sc.of?`${offN(sc.of-1)} 이상 사무실이 필요해요`:S.money<cost?'자금이 부족해요':'';
  H(`<h2>새 게임 기획</h2>${steps}
   <div class="asum"><div><small>장르</small><b>${pv[0]==='속편'?G(sel.g).n:pv[0]}</b></div><div><small>테마</small><b>${pv[1]}</b></div><div><small>플랫폼</small><b>${pv[2]}</b><i>${PHN2[plPhase(pl)]}</i></div></div>
   <h3>규모</h3><div class="chips">${S.ch==='nosmall'&&sel.s===0?(sel.s=1,''):''}${(()=>{const tut=S.tut&&S.tq>=0&&S.tq<CO.length,bad=(x,i)=>(S.ch!=='solo'&&S.staff.length<x.need)||S.office<x.of||S.money<Math.round(x.cost*(1+(S.y-START)*.1))+(pl.fee||0);return SCALE.map((x,i)=>x.tech&&!has(x.tech)||S.ch==='nosmall'&&i===0?'':chip(sel.s===i,`${x.n} <span class="mute">${x.wk}주·${fmt(Math.round(x.cost*(1+(S.y-START)*.1)))}</span>`,`data-a="s" data-v="${i}"`,tut&&bad(x,i))).join('')})()}</div>
+  ${hyOK?`<h3>장르 섞기 <span class="mute" style="font-size:13px">(개발비 +15%)</span></h3><div class="chips">${chip(!sel.g2,'섞지 않음','data-a="h" data-v=""')}${sel.hc.map(id=>{const hi=hybI(sel.g,id);return chip(sel.g2===id,`${G(sel.g).n}+${G(id).n} <span class="mute">${hi.sure?['','별로','무난','최고!'][hi.v]:['','별로라는 소문','무난하다는 소문','최고라는 소문'][hi.v]}</span>`,`data-a="h" data-v="${id}"`)}).join('')}</div>`:''}
   <h3>제목</h3><div class="tnrow" style="display:flex;gap:8px"><input class="tx" id="gname" maxlength="16" value="${esc(sel.name)}" aria-label="게임 제목"><small class="tcnt" id="tcnt">${[...(sel.name||"")].length}/16</small><button class="pb" data-a="rn">랜덤</button></div><p class="mute" style="font-size:13px;margin:4px 0 0">제목 느낌: <b id="tfeel" style="color:var(--y)">${sel.seq>=0?'속편':tbTxt(titleEval(sel.name,sel.g,sel.t,sel.ed,sel.rn))}</b></p>
   <div class="card"><p>궁합: <b style="color:var(--y)">${ci.sure?['','별로…','무난함','최고!'][ci.v]:['','별로라는 소문','무난하다는 소문','최고라는 소문'][ci.v]+(has('survey')?' (시장 조사: 정확도 95%)':' (정확도 약 80%)')}</b></p><p>총 비용 <b>${fmt(cost)}</b> · 개발 기간 ${sc.wk}주</p>${blk?`<p style="color:var(--p)">${blk}</p>`:''}</div>
   <div class="row"><button class="pb" data-a="x">취소</button><button class="pb" data-a="bk">뒤로</button><button class="pb go" data-a="go"${blk?' disabled':''}>개발 시작</button></div>`,
@@ -2303,8 +2310,9 @@ function menuNew(sel){
    if(a==='bk'){sel.st=2;menuNew(sel);return}
    if(a==='rn'){sel.ed=0;sel.name='';menuNew(sel);return}
    if(a==='s'){sel.s=+v;sel.sclk=1;menuNew(sel);return}
-   if(a==='go'){S.money-=cost;txSpend(cost);S.plan=null;S.proj={grow:{},name:sel.name.slice(0,16),g:sel.g,t:sel.t,p:sel.p,scale:sel.s,prog:0,ph:-1,focus:[0,0,0],pts:{fun:0,cre:0,gfx:0,snd:0},bugs:0,seq:sel.seq>=0?sel.seq:null};{const te=sel.seq>=0?{tb:0,l:'속편'}:titleEval(sel.name,sel.g,sel.t,sel.ed,sel.rn);S.proj.te=te;S.proj.tb=te.tb}
-    log(`「${S.proj.name}」 개발 시작! (${G(sel.g).n}·${T(sel.t).n}·${pl.n})`,'sys');closeM()}});
+   if(a==='h'){sel.g2=v||null;menuNew(sel);return}
+   if(a==='go'){S.money-=cost;txSpend(cost);S.plan=null;S.proj={grow:{},name:sel.name.slice(0,16),g:sel.g,g2:sel.g2||null,t:sel.t,p:sel.p,scale:sel.s,prog:0,ph:-1,focus:[0,0,0],pts:{fun:0,cre:0,gfx:0,snd:0},bugs:0,seq:sel.seq>=0?sel.seq:null};{const te=sel.seq>=0?{tb:0,l:'속편'}:titleEval(sel.name,sel.g,sel.t,sel.ed,sel.rn);S.proj.te=te;S.proj.tb=te.tb}
+    log(`「${S.proj.name}」 개발 시작! (${gName(S.proj)}·${T(sel.t).n}·${pl.n})`,'sys');closeM()}});
  const inp=$('#gname');inp.addEventListener('input',()=>{sel.ed=1;sel.name=inp.value;const tc=$('#tcnt');if(tc)tc.textContent=[...inp.value].length+'/16';if(sel.seq<0)$('#tfeel').textContent=tbTxt(titleEval(sel.name,sel.g,sel.t,1,sel.rn))});
 }
 function menuCon(){
@@ -2471,7 +2479,7 @@ function menuShop(){
 }
 function finalScore(kind){
  const p=[['명작 점수 (50점 넘는 점수 ×6, 자회사 팀 작품은 ×3)',S.games.reduce((a,g)=>a+Math.max(0,g.score-50)*(g.sub?3:6),0)],['올해의 게임 ×1000',S.goty.length*1000],['골든 픽셀 어워드 ×500',S.games.filter(g=>g.score>=90).length*500],['만점(100점) 작품 ×1000',S.games.filter(g=>g.score>=100).length*1000],
-  ['팬 (1,000만 명까지는 1,000명당 1점, 그 뒤로는 5,000명당 1점)',Math.round(Math.min(S.fans,1e7)/1000+Math.max(0,S.fans-1e7)/5000)],['총 매출 (1000만당 1점)',Math.round(S.games.reduce((a,g)=>a+g.rev,0)/1000)],['버틴 해 ×50',(Math.min(S.y,END)-START+(kind==='end'?1:0))*50],['최고 업계 순위 (5위 안)',S.bestInd?Math.max(0,6-S.bestInd)*300:0]];if(S.donate)p.push(['문화 재단 기부 ×80',S.donate*80]);if(S.goalN)p.push(['올해 목표 달성 ×150',S.goalN*150]);if(kind==='sold'&&S.sold)p.push(['매각 보너스',S.sold.bonus]);
+  ['팬 (1,000만 명까지는 1,000명당 1점, 그 뒤로는 5,000명당 1점)',Math.round(Math.min(S.fans,1e7)/1000+Math.max(0,S.fans-1e7)/5000)],['총 매출 (1000만당 1점)',Math.round(S.games.reduce((a,g)=>a+g.rev,0)/1000)],['버틴 해 ×50',(Math.min(S.y,END)-START+(kind==='end'?1:0))*50],['최고 업계 순위 (5위 안)',S.bestInd?Math.max(0,6-S.bestInd)*300:0]];if(S.donate)p.push(['문화 재단 기부 ×80',S.donate*80]);if(S.goalN)p.push(['올해 목표 달성 ×150',S.goalN*150]);if(S.suc&&S.suc.ceo)p.push(['회장 공로 (후계자에게 경영권 이양)',300]);if(kind==='sold'&&S.sold)p.push([S.sold.retire?`은퇴 정산 (남은 ${S.sold.rem}년 × 60% × ${Math.round(S.sold.f*100)}%)`:'매각 보너스',S.sold.bonus]);
  let t=p.reduce((a,x)=>a+x[1],0);if(kind==='broke'){const c=Math.round(t*.4);p.push(['폐업 감점 (-40%)',-c]);t-=c}
  const dm=DF().mul;if(dm!==1){const c=Math.round(t*(dm-1));p.push([`난이도 ${DF().n} (×${dm})`,c]);t+=c}{const cm=CHM();if(cm.mul!==1&&kind!=='broke'){const c=Math.round(t*(cm.mul-1));p.push([`도전 모드 ${cm.n} (×${cm.mul})`,c]);t+=c}}return{t,p}}
 const tmo=(pr,ms=10000)=>Promise.race([pr,new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),ms))]);
@@ -2538,12 +2546,12 @@ function ending(kind){
  if(S.inf){infEnd(kind);return}
  S.over=1;sfx(kind!=='broke'?'fanfare':'sad');setTimeout(bgmCheck,0);try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_h')}catch(e){}saveGone();
  const top=[...S.games].sort((a,b)=>b.score-a.score).slice(0,5),units=S.games.reduce((a,g)=>a+g.sold,0),rev=S.games.reduce((a,g)=>a+g.rev,0),hof=S.games.filter(g=>g.score>=90).length;
- if(kind==='end')moment(`${END}년, ${END-START+1}년의 여정을 마치다`);else if(kind==='sold')moment(`${S.sold.by}에 회사 매각`);else moment(S.idleEnd?'활동이 없어 문을 닫다':'자금난으로 문을 닫다');
+ if(kind==='end')moment(`${END}년, ${END-START+1}년의 여정을 마치다`);else if(kind==='sold')moment(S.sold.retire?`${S.sold.by}에게 회사를 맡기고 은퇴`:`${S.sold.by}에 회사 매각`);else moment(S.idleEnd?'활동이 없어 문을 닫다':'자금난으로 문을 닫다');
  queue=[];
  const fs=finalScore(kind),d=new Date(),bg=top[0],prev=localRecs().reduce((m,x)=>Math.max(m,x.score),0);
  const run={ver:VER,id:Date.now(),at:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,studio:String(S.studio).slice(0,14),kind,endY:Math.min(S.y,END),score:fs.t,title:rank(S.fans),games:S.games.length,goty:S.goty.length,hof,fans:Math.round(S.fans),sales:units,rev:Math.round(rev),best:bg?String(bg.name).slice(0,20):'',bestScore:bg?bg.score:0,ind:S.bestInd||0,diff:S.diff==null?1:S.diff};
  const mt=getMeta(),paid=(mt.rids||[]).includes(S.rid),lg=paid?0:legacyOf(fs.t);if(!paid&&S.rid){mt.rids=[...(mt.rids||[]),S.rid].slice(-300)}mt.pts+=lg;mt.tot+=lg;setMeta(mt);const gemG=paid?0:gemOf(kind,fs.t);if(gemG){const cc=getCos();cc.gem+=gemG;cc.tot=(cc.tot||0)+gemG;cc.done=(cc.done||0)+1;setCos(cc)}
- const html=`<h2>${kind==='end'?`${END-START+1}년의 회고`:kind==='sold'?'매각, 그리고 새 출발':'폐업…'}</h2>${scn(kind==='end'?'end':kind==='sold'?'sold':'broke')}<div class="typeme"><div class="tyt"><p class="verdict" style="font-size:22px">${esc(S.studio)} — ${rank(S.fans)}</p></div></div>
+ const html=`<h2>${kind==='end'?`${END-START+1}년의 회고`:kind==='sold'?(S.sold&&S.sold.retire?'은퇴, 그리고 다음 세대':'매각, 그리고 새 출발'):'폐업…'}</h2>${scn(kind==='end'?'end':kind==='sold'?'sold':'broke')}<div class="typeme"><div class="tyt"><p class="verdict" style="font-size:22px">${esc(S.studio)} — ${rank(S.fans)}</p></div></div>
   <p class="score">${fmtN(fs.t)}<small style="font-size:18px;color:var(--mute)"> 점</small></p>
   <p class="verdict" id="endRec">${fs.t>prev?(prev?'개인 최고 기록 갱신!':'첫 기록!'):`개인 최고 ${fmtN(prev)}점`}</p>${paid?'<p class="mute" style="text-align:center">이미 보상을 받은 판이라 유산 포인트·별조각은 다시 주지 않아요</p>':`<p class="verdict" style="font-size:18px;color:var(--m)">유산 포인트 +${fmtN(lg)}</p>`}${gemG?`<p class="verdict" style="font-size:18px;color:var(--y)">완주 보상 ★ 별조각 +${fmtN(gemG)}</p><p style="text-align:center;font-size:13px" class="mute">타이틀 화면의 <b>뽑기·보관함</b>에서 꾸미기와 사장 카드를 뽑을 수 있어요</p>`:''}<p style="text-align:center;font-size:13px" class="mute">타이틀 화면의 <b>강화</b>에서 영구 업그레이드를 살 수 있어요 (보유 ${fmtN(mt.pts)})</p><p style="text-align:center" class="mute" id="endOnline">온라인 랭킹에 등록하는 중…</p>
   <table class="rk">${fs.p.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]<0?'':'+'}${fmtN(x[1])}</td></tr>`).join('')}</table>
@@ -2577,13 +2585,14 @@ function menuSet(){curG=null;
   ${vol.map(([k,n])=>`<div class="sl"><span>${n}</span><input type="range" min="0" max="100" step="5" value="${Math.round(SND[k]*100)}" data-k="${k}" aria-label="${n}"><b>${Math.round(SND[k]*100)}</b></div>`).join('')}
   <div class="btns"><button class="pb" data-a="test">효과음 들어 보기</button></div>
   ${started&&S&&!S.over?`<h3>게임</h3><label class="tg"><input type="checkbox" id="sTut"${S.tut?' checked':''}> 튜토리얼 안내 보기</label>`:''}
+  ${started&&S&&!S.over&&!S.inf&&S.y>=2006?`<div class="btns"><button class="pb" data-a="settle">은퇴하고 정산 (게임 종료)</button></div>`:''}
   ${started&&S&&!S.over&&S.inf?`<div class="btns"><button class="pb" data-a="retire">${retArm?'정말 은퇴할까요? (지금 점수로 기록)':'∞ 무한 모드 끝내기 (은퇴)'}</button></div>`:''}
   ${started&&S&&!S.over?`<div class="btns"><button class="pb" data-a="tq">튜토리얼 처음부터 다시 보기</button></div><div class="btns"><button class="pb" data-a="home">${homeArm?'정말 메인 메뉴로 갈까요? (지금까지 저장돼요)':'메인 메뉴로 나가기'}</button></div>`:''}
   ${SBMODE?`<h3>온라인 랭킹 닉네임</h3><input class="tx" id="sNick" maxlength="12" value="${esc(getNick())}" placeholder="비워 두면 회사 이름으로 올라가요" aria-label="닉네임"><p id="sNickW" hidden style="color:var(--p);font-size:13px;margin:4px 0 0">쓸 수 없는 단어가 들어 있어요. 다른 닉네임을 입력해 주세요.</p><p class="mute" style="font-size:13px;margin:4px 0 0">다음에 랭킹에 올라가는 기록부터 이 이름이 쓰여요.</p>`:''}
   <h3>관리자</h3><div class="btns admrow"><input class="tx" id="admIn" type="password" autocomplete="off" placeholder="관리자 코드" aria-label="관리자 코드"><button class="pb" data-a="adm">입력</button></div><p id="admMsg" class="mute" style="font-size:13px;margin:4px 0 0"></p>
   <h3>단축키 <span class="mute" style="font-size:13px">(PC)</span></h3>${keyList()}
   <div class="row"><button class="pb go" data-a="x">닫기</button></div>`,
-  b=>{if(b.dataset.a==='home'){if(homeArm){homeArm=0;save();location.reload()}else{homeArm=1;menuSet()}return}homeArm=0;if(b.dataset.a==='retire'){if(retArm){retArm=0;closeM();infEnd('retire')}else{retArm=1;menuSet()}return}retArm=0;if(b.dataset.a==='tq'){S.tut=1;S.tq=0;closeM();coachK='';return}if(b.dataset.a==='lang'){setLang(b.dataset.v);menuSet()}if(b.dataset.a==='view'){VIEW=b.dataset.v;applyView();savePrefs();menuSet()}if(b.dataset.a==='test'){audioInit();sfx('review',80)}if(b.dataset.a==='adm')admTry();if(b.dataset.a==='fs')fsToggle()},1);
+  b=>{if(b.dataset.a==='home'){if(homeArm){homeArm=0;save();location.reload()}else{homeArm=1;menuSet()}return}homeArm=0;if(b.dataset.a==='settle'){closeM();settleMenu();return}if(b.dataset.a==='retire'){if(retArm){retArm=0;closeM();infEnd('retire')}else{retArm=1;menuSet()}return}retArm=0;if(b.dataset.a==='tq'){S.tut=1;S.tq=0;closeM();coachK='';return}if(b.dataset.a==='lang'){setLang(b.dataset.v);menuSet()}if(b.dataset.a==='view'){VIEW=b.dataset.v;applyView();savePrefs();menuSet()}if(b.dataset.a==='test'){audioInit();sfx('review',80)}if(b.dataset.a==='adm')admTry();if(b.dataset.a==='fs')fsToggle()},1);
  mbox.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('input',()=>{SND[r.dataset.k]=r.value/100;r.nextElementSibling.textContent=r.value;audioInit();applyVol();bgmCheck();savePrefs()}));
  const on=$('#sOn');on.addEventListener('change',()=>{SND.on=on.checked;audioInit();applyVol();bgmCheck();savePrefs()});
  const nk=$('#sNick');if(nk)nk.addEventListener('change',()=>{const v=nk.value.trim().slice(0,12);const w=$('#sNickW');if(badName(v)){if(w)w.hidden=false;nk.value=getNick();return}if(w)w.hidden=true;setNick(v)});
@@ -2653,9 +2662,9 @@ function menuRank(back){
 
 }
 /* ---------- 난이도·목표·시대·경영·유산 (v1.9) ---------- */
-const DIFF=[{n:'쉬움',d:'자금이 넉넉하고 평론가와 팬이 너그러워요. 대신 최종 점수가 낮아요.',money:1.5,tg:.85,sal:.9,goty:-4,fan:.6,mul:.8,sale:1.1},
+const DIFF=[{n:'쉬움',d:'자금이 넉넉하고 평론가와 팬이 너그러워요. 궁합 소문이 잘 맞고 식상함·버그 감점이 적어요. 대신 최종 점수가 낮아요.',money:1.5,tg:.85,sal:.9,goty:-4,fan:.6,mul:.8,sale:1.1},
  {n:'보통',d:'기본 난이도예요.',money:1,tg:1,sal:1,goty:0,fan:1,mul:1},
- {n:'어려움',d:'돈은 빠듯하고 평론가와 경쟁자가 깐깐해요. 대신 최종 점수가 높아요.',money:.6,tg:1.18,sal:1.25,goty:4,fan:1.5,mul:1.3,sale:.9}];
+ {n:'어려움',d:'돈은 빠듯하고 평론가와 경쟁자가 깐깐해요. 소문이 자주 틀리고 식상함·버그·유행 편승 감점이 커요. 대신 최종 점수가 높아요.',money:.6,tg:1.18,sal:1.25,goty:4,fan:1.5,mul:1.3,sale:.9}];
 const DF=()=>DIFF[S&&S.diff!=null?S.diff:1];
 const MKEY='garage-goty-meta';
 const META=[
@@ -2757,6 +2766,89 @@ function fireEra(e){
   b=>{if(b.dataset.a!=='o')return;const o=e.o[+b.dataset.i],b2=snap2(),r=o[2]();log(`${e.t}: ${o[0]} → ${r}`,'sys');sfx('up');closeM();evFx(e.t,b2)});
 }
 const eraSale=pl=>(S.era&&S.era.y===S.y?S.era.sale*((S.era.pl||{})[pl]||1):1)*(S.mob&&S.y<=S.mob&&pl==='sp'?1.5:1)*(S.ar&&S.y<=S.ar&&pl==='sp'?1.4:1);
+/* ---------- v1.78 후반 개편: 하이브리드 장르 · 시대 충격 · 후계자 · 은퇴 정산 ---------- */
+const HYBY=2006,hybOn=()=>S.y>=HYBY;
+const hKey=(a,b)=>[a,b].sort().join('+');
+function hybC(a,b){S.hyc=S.hyc||{};const k=hKey(a,b);if(S.hyc[k]==null){const r=R();S.hyc[k]=r<.25?1:r<.7?2:3}return S.hyc[k]}
+function hybI(a,b){const k=hKey(a,b);S.hyk=S.hyk||{};if(S.hyk[k])return{v:S.hyk[k],sure:1};S.rmr=S.rmr||{};const rk='h:'+k;if(S.rmr[rk]==null){const c=hybC(a,b);S.rmr[rk]=R()<dfAcc()?c:pick([1,2,3].filter(x=>x!==c))}return{v:S.rmr[rk],sure:0}}
+const hybW=p=>{const a=G(p.g).w;if(!p.g2)return a;const b=G(p.g2).w,o={};for(const k in a)o[k]=a[k]*.65+b[k]*.35;return o};
+const gName=x=>x.g2?`${G(x.g).n}+${G(x.g2).n}`:G(x.g).n;
+const HYM=[0,.8,1.05,1.3];
+function hybCands(sel){const L=S.ug.filter(id=>id!==sel.g);return pickW(L,id=>(isTrG(id)?2:1)*(hybI(sel.g,id).v===3?1.6:1),3)}
+/* 난이도 보조값 */
+const dfAcc=()=>{const d=S.diff??1,sv=has('survey');return[sv?.98:.92,sv?.95:.8,sv?.9:.7][d]};
+const dfFat=()=>[.55,1,1.35][S.diff??1],dfBug=()=>[.7,1,1.3][S.diff??1],dfBack=()=>[.08,.15,.25][S.diff??1];
+const fatM=m=>1-(1-m)*dfFat();
+/* 시대 충격 (영구 변화) */
+const PKGP=['sp','web','im','cl','gp'];
+function shkSale(p,score,notes){const k=S.shk||{};let m=1;
+ if(S.y>=2011&&!PKGP.includes(p.p)){if(k.pkg==='f2p'){m*=1.25;notes.push('부분유료화로 진입 장벽을 낮췄다')}else{const big=p.scale>=2;m*=k.pkg==='prem'?(big?1.05:.8):.8;notes.push(k.pkg==='prem'&&big?'패키지 시장은 줄었지만 대작 팬은 남아 있다':'패키지 시장이 줄어들어 판매가 감소했다')}}
+ if(S.y>=2014&&k.indie==='aaa'&&p.scale>=2){m*=1.2;notes.push('대작 경쟁에 집중한 효과')}
+ if(S.y>=2018){if(score>=85){m*=1.25;notes.push('스트리머들이 앞다투어 방송했다')}else if(score<60){m*=.75;notes.push('방송에서 "망겜" 소리를 들었다')}if(k.strm==='sp')m*=1.1}
+ if(S.y>=2019&&k.sub)m*=.9;
+ if(S.suc&&S.suc.ceo&&S.suc.tr==='mkt'){m*=1.15;notes.push(`${S.suc.n} 대표의 마케팅 감각`)}
+ return m}
+function shkScore(p,notes){let ab=0;const k=S.shk||{};
+ if(S.y>=2011&&k.pkg==='f2p'&&!PKGP.includes(p.p)){ab-=2;notes.push('과금 유도가 아쉽다는 평 (-2점)')}
+ if(S.y>=2014&&p.scale<=1){const v=k.indie==='pub'?3:2;ab+=v;notes.push(`인디 감성이 통했다 (+${v}점)`)}
+ if(S.suc&&S.suc.ceo&&S.suc.tr==='art'){ab+=2;notes.push(`${S.suc.n} 대표의 미적 감각 (+2점)`)}
+ return ab}
+function shkMonth(){const k=S.shk||{};let inc=0,src=[];
+ if(S.y>=2014&&k.indie==='pub'){const v=Math.round(mexp()*.12);inc+=v;src.push('인디 퍼블리싱')}
+ if(S.y>=2019&&k.sub){const v=Math.round(S.games.filter(g=>!g.sub).length*6*(1+(S.y-START)*.15));inc+=v;src.push('구독 서비스')}
+ if(S.suc&&S.suc.ceo&&S.suc.tr==='tech'){const v=Math.round(mexp()*.15);inc+=v;S.rp+=1;src.push('엔진 라이선스')}
+ if(inc>0){S.money+=inc;S.mIn=(S.mIn||0)+inc;log(`${src.join(' · ')} 수입 +${fmt(inc)}`,'good')}}
+const SHOCK=[
+ {y:2006,t:'장르 융합 시대',d:'장르의 경계가 무너지고 있어요. 이제 기획할 때 장르 두 개를 섞을 수 있어요. 어떤 조합이 통할지는 아무도 몰라요.',o:[
+  ['실험작 팀을 만든다','궁합이 최고인 융합 조합 2개를 미리 알아냄',()=>{const L=[];for(let i=0;i<60&&L.length<2;i++){const a=pick(S.ug),b=pick(S.ug);if(a!==b&&hybC(a,b)===3&&!L.includes(hKey(a,b))){S.hyk=S.hyk||{};S.hyk[hKey(a,b)]=3;L.push(hKey(a,b))}}return L.length?`찾아낸 조합: ${L.map(k=>k.split('+').map(x=>G(x).n).join('+')).join(', ')}`:'아직 쓸 만한 조합을 못 찾았다.'}],
+  ['하던 장르를 더 깊게 판다','연구 포인트 +60',()=>{S.rp+=60;return'기본기를 다지기로 했다.'}]]},
+ {y:2011,t:'패키지 시장 붕괴',d:'이제 사람들은 게임을 가게에서 사지 않아요. 앞으로 스마트폰·웹·인디 마켓 같은 디지털 플랫폼이 아닌 게임은 판매량이 20% 줄어들어요.',o:[
+  ['부분유료화로 전환한다','디지털이 아닌 게임도 판매량 +25% (영구), 대신 평점 -2',()=>{S.shk=S.shk||{};S.shk.pkg='f2p';return'무료로 풀고 아이템을 팔기로 했다.'}],
+  ['프리미엄 패키지로 간다','대형 이상은 감소 없이 +5% (영구), 소·중형은 -20%',()=>{S.shk=S.shk||{};S.shk.pkg='prem';return'한정판 박스를 기획하기 시작했다.'}]]},
+ {y:2014,t:'인디 게임 붐',d:'작은 팀이 만든 게임이 대박을 내는 시대예요. 앞으로 소형·중형 게임은 평론가 점수 +2를 받아요.',o:[
+  ['인디 퍼블리싱을 시작한다','매달 퍼블리싱 수입 (월 지출의 12%), 소·중형 +3점',()=>{S.shk=S.shk||{};S.shk.indie='pub';return'작은 팀들의 게임을 대신 팔아 주기로 했다.'}],
+  ['대작으로 맞선다','대형 이상 판매량 +20% (영구)',()=>{S.shk=S.shk||{};S.shk.indie='aaa';return'"규모로 승부한다."'}]]},
+ {y:2018,t:'스트리머 시대',d:'게임은 이제 "보는" 것이기도 해요. 앞으로 85점 이상은 판매량 +25%, 60점 미만은 -25%예요.',o:[
+  ['스트리머를 후원한다','모든 게임 판매량 +10% (영구)',()=>{S.shk=S.shk||{};S.shk.strm='sp';return'방송 화면에 우리 로고가 걸렸다.'}],
+  ['커뮤니티를 키운다','팬 +10%, 악성팬 절반으로',()=>{S.shk=S.shk||{};S.shk.strm='cm';const f=Math.round(S.fans*.1);S.fans+=f;S.tf=Math.round((S.tf||0)/2);return`공식 카페가 북적인다. 팬 +${fmtN(f)}`}]]},
+ {y:2019,t:'게임 구독 서비스',d:'월정액 하나로 게임 수백 개를 즐기는 서비스가 생겼어요. 우리 게임도 넣어 달라는 제안이 왔어요.',o:[
+  ['입점한다','매달 구독 수입 (출시작 수에 비례), 새 게임 판매량 -10% (영구)',()=>{S.shk=S.shk||{};S.shk.sub=1;return'옛날 게임들이 다시 돈을 벌기 시작했다.'}],
+  ['거절한다','팬 +5%',()=>{const f=Math.round(S.fans*.05);S.fans+=f;return`"제값 받고 팝니다." 팬 +${fmtN(f)}`}]]}];
+/* 후계자 */
+const SUCT={tech:['기술광','엔진 라이선스 수입 (매달 월 지출의 15%), 연구 +1/월'],mkt:['마케터','모든 게임 판매량 +15%'],art:['아티스트','평론가 점수 +2'],reb:['반항아','융합 궁합 효과가 더 크고, 유행 편승 혹평을 안 받아요']};
+const sucTop=s=>Object.keys(SUCT).reduce((a,k)=>(s.c[k]||0)>(s.c[a]||0)||((s.c[k]||0)===(s.c[a]||0)&&k===s.last)?k:a,'tech');
+const SUCQ=[
+ {y:1998,t:'후계자의 사춘기',d:'"게임은 왜 만들어요?" 요즘 부쩍 질문이 많아졌어요.'},
+ {y:2001,t:'후계자의 첫 작품',d:'혼자 작은 게임을 만들어 왔어요. 어떻게 반응해 줄까요?'},
+ {y:2004,t:'후계자의 진로',d:'회사 일을 본격적으로 배우겠대요. 어느 부서로 보낼까요?'}];
+const SUCO=[['tech','밤새 코딩을 같이 한다','기술광 성향'],['mkt','게임쇼에 데려간다','마케터 성향'],['art','도트 그림을 같이 그린다','아티스트 성향'],['reb','하고 싶은 대로 두다','반항아 성향']];
+function sucYear(){
+ if(S.inf)return;
+ if(S.y===1995&&!S.suc){const nm=pick(['하린','도윤','서우','지안','윤슬','태하','이든','소율']);
+  const mk=kind=>{S.suc={n:nm,kind,grow:10,c:{},last:''};moment(`후계자 ${nm} 등장`)};
+  if(S.auto){mk('자녀');log(`[자동] 후계자 ${nm}이(가) 생겼다`,'sys');return}
+  modal(`<p class="stepn">후계자 · 1995</p><h2>회사의 미래</h2><p>사무실에 매일 놀러 오는 아이, <b>${nm}</b>. 어깨너머로 게임 만드는 걸 보고 있어요. 언젠가 회사를 맡길 수도 있어요.</p><p class="mute" style="font-size:14px">몇 년마다 작은 선택으로 성향이 정해지고, 2007년부터 경영권을 넘기거나 은퇴하고 정산할 수 있어요.</p>`+
+   [['자녀','내 아이로 키운다'],['수제자','수제자로 받아들인다']].map((o,i)=>`<button class="pb opt" data-a="o" data-i="${i}">${o[1]}<small>${o[0]}</small></button>`).join(''),
+   b=>{if(b.dataset.a!=='o')return;mk(['자녀','수제자'][+b.dataset.i]);log(`${nm}을(를) ${S.suc.kind}로 키우기로 했다`,'good');closeM()});return}
+ if(!S.suc)return;
+ if(!S.suc.ceo)S.suc.grow=Math.min(100,S.suc.grow+3);
+ const q=SUCQ.find(x=>x.y===S.y);
+ if(q){const ap=k=>{S.suc.c[k]=(S.suc.c[k]||0)+1;S.suc.last=k;S.suc.grow=Math.min(100,S.suc.grow+18)};
+  if(S.auto){const o=pick(SUCO);ap(o[0]);log(`[자동] ${q.t}: ${o[1]}`,'sys');return}
+  modal(`<p class="stepn">후계자 · ${S.y}</p><h2>${q.t}</h2><p><b>${esc(S.suc.n)}</b>: ${q.d}</p>`+SUCO.map((o,i)=>`<button class="pb opt" data-a="o" data-i="${i}">${o[1]}<small>${o[2]} · 지금 육성도 ${S.suc.grow}%</small></button>`).join(''),
+   b=>{if(b.dataset.a!=='o')return;const o=SUCO[+b.dataset.i];ap(o[0]);log(`${q.t}: ${o[1]} (육성도 ${S.suc.grow}%)`,'good');sfx('up');closeM()});return}
+ if((S.y===2007||S.y===2012)&&!S.suc.ceo){const t=sucTop(S.suc),[tn,td]=SUCT[t];
+  if(S.auto){log(`[자동] 경영권 이양은 미뤘다`,'sys');return}
+  modal(`<p class="stepn">세대교체 · ${S.y}</p><h2>경영권을 넘길까요?</h2><p><b>${esc(S.suc.n)}</b>(${S.suc.kind})이(가) 회사를 맡을 준비가 됐대요. 육성도 <b style="color:var(--y)">${S.suc.grow}%</b>, 성향 <b>${tn}</b>.</p><div class="card"><p style="margin:2px 0">새 대표 효과: ${td}</p><p style="margin:2px 0">창업자는 회장으로 남아요: 팬 +5%, 최종 점수에 회장 공로 +300</p></div>`+
+   `<button class="pb opt" data-a="o" data-i="0">경영권을 넘긴다<small>${tn} 대표 체제로 계속 플레이</small></button><button class="pb opt" data-a="o" data-i="1">넘기고 은퇴한다<small>지금 정산하고 게임 종료 (예상 +${fmtN(settleCalc().bonus)}점)</small></button><button class="pb opt" data-a="o" data-i="2">아직 이르다<small>${S.y===2007?'2012년에 다시 물어봐요':'계속 직접 경영'}</small></button>`,
+   b=>{if(b.dataset.a!=='o')return;const i=+b.dataset.i;if(i===0){sucCeo();closeM()}else if(i===1){closeM();doSettle()}else{log('경영권 이양을 미뤘다','sys');closeM()}})}}
+function sucCeo(){const s=S.suc;s.ceo=1;s.tr=sucTop(s);s.cy=S.y;const f=Math.round(S.fans*.05);S.fans+=f;moment(`${s.n}, ${SUCT[s.tr][0]} 대표 취임`);log(`${s.n} 대표 취임! (${SUCT[s.tr][0]}: ${SUCT[s.tr][1]}) 창업자는 회장으로. 팬 +${fmtN(f)}`,'good');sfx('fanfare')}
+/* 은퇴 정산 */
+function settleCalc(){const yrs=Math.max(1,S.y-START),fs=finalScore('x'),raw=fs.t/Math.max(.01,DF().mul),rem=Math.max(0,END-S.y+1),s=S.suc,f=s?.6+.4*Math.min(100,s.grow)/100:.5;
+ return{rem,f,bonus:Math.round(raw/yrs*rem*.6*f),by:s?`${s.kind} ${s.n}`:'투자사'}}
+function doSettle(){const c=settleCalc();S.sold={v:0,bonus:c.bonus,by:c.by,retire:1,rem:c.rem,f:c.f};ending('sold')}
+function settleMenu(){const c=settleCalc();show(`<h2>은퇴하고 정산</h2><p>지금까지의 기록으로 남은 <b>${c.rem}년</b>을 정산하고 게임을 끝내요.</p><div class="card"><p style="margin:2px 0">남은 해 × 지금까지 한 해 평균 점수 × 60%${S.suc?` × 후계자 육성도 반영 ${Math.round(c.f*100)}%`:' × 후계자가 없어 투자사에 매각 50%'}</p><p style="margin:6px 0 0">예상 정산 <b style="color:var(--y)">+${fmtN(c.bonus)}점</b></p></div><p class="mute" style="font-size:14px">직접 끝까지 하는 것보다는 점수가 낮아요. 시간이 없을 때 쓰세요.</p><div class="row"><button class="pb" data-a="x">취소</button><button class="pb go" data-a="ok">은퇴한다 (게임 종료)</button></div>`,b=>{if(b.dataset.a==='ok'){closeM();doSettle()}},1)}
+
 
 function addFU(id,w,d){S.fu=S.fu||[];S.fu.push({id,w:Math.max(1,w),d})}
 function addNM(m,n){S.nm=S.nm||[];S.nm.push([m,n])}
@@ -3161,7 +3253,7 @@ $('#noteLog').addEventListener('click',()=>{if(started&&!open)menuLogNote()});$(
 function renderGames(){renderNotes();
  if(!S.games.length){$('#games').innerHTML='<p class="mute">아직 출시한 게임이 없어요.</p>';return}
  $('#games').innerHTML=[...S.games].reverse().map(g=>`<div class="gm"><h3>${esc(g.name)}${g.score>=90?'<span class="tag">골든 픽셀</span>':''}${g.goty?'<span class="tag g">GOTY</span>':''}</h3><span class="sc">${g.score}</span>
-  <p>${g.y} · ${P(g.p).n} · ${G(g.g).n}/${T(g.t).n} · ${SCALE[g.scale].n}<br>${fmtN(g.sold)}장 · ${fmt(g.rev)}${g.wk<16?' · 판매 중':''}</p></div>`).join('');
+  <p>${g.y} · ${P(g.p).n} · ${gName(g)}/${T(g.t).n} · ${SCALE[g.scale].n}<br>${fmtN(g.sold)}장 · ${fmt(g.rev)}${g.wk<16?' · 판매 중':''}</p></div>`).join('');
 }
 const YCAP={1991:'5.25인치 디스켓이 아직 현역인 시절',1992:'PC통신 동호회가 북적인다',1993:'삐삐가 대유행',1994:'게임 잡지 부록 CD가 인기',1995:'「창문 95」 출시, 컴퓨터가 집집마다',1996:'3D 가속 카드 열풍',1997:'동네에 PC방 1호점이 문을 열다',1998:'IMF 한파, 그리고 「별크래프트」 열풍',1999:'세기말, 밀레니엄 버그 공포',2000:'새천년! 초고속 인터넷 보급',2001:'온라인 게임 동시 접속자 100만 돌파',2002:'월드컵 4강의 해',2003:'「사이월드」 미니홈피 열풍',2004:'MP3 플레이어가 필수품',2005:'e스포츠 결승전에 10만 관중',2006:'UCC 동영상 시대',2007:'손안의 인터넷, 스마트폰 등장',2008:'앱 마켓이 문을 열다',2009:'「짹짹이」로 세상과 소통',2010:'스마트폰 보급 폭발',2011:'「까톡」 게임 초대 메시지가 쏟아진다',2012:'말춤 열풍이 전 세계로',2013:'모바일 게임 매출이 PC를 넘다',2014:'VR 헤드셋 시제품 공개',2015:'1인 방송 전성시대',2016:'AI가 바둑 세계 챔피언을 이기다',2017:'배틀로얄 열풍',2018:'e스포츠, 아시안게임 시범 종목으로',2019:'클라우드 게임 시대 예고',2020:'집콕 시대',2021:'메타버스 붐',2022:'생성형 AI 등장',2023:'AI가 그린 그림 논쟁',2024:'레트로 게임 재조명',2025:'마지막 해, 우리 이야기를 마무리할 시간'};
 let calK='';
@@ -3499,7 +3591,7 @@ function autoPlanTick(){if(!S.autoPlan||!autoOn()||S.proj||S.contract||open)retu
  const pl=augCards(sel,2).map(c=>PLAT.find(p=>p.id===c.id)).filter(p=>p&&(p.fee||0)<=Math.max(300,S.money*.25)).map(p=>({p,v:share(p,S.y)*(p.lk.includes(g)?1.3:1)*(p.dk.includes(g)?.6:1)*(p.to<S.y?.3:1)})).sort((a,b)=>b.v-a.v)[0];if(!pl)return;
  const yi=S.y-START;let sc=-1,cost=0;for(let x=3;x>=0;x--){const z=SCALE[x];if(S.ch==='nosmall'&&x===0)continue;if(z.of>S.office||z.tech&&!has(z.tech)||(S.ch!=='solo'&&S.staff.length<z.need))continue;const c=Math.round(z.cost*(1+yi*.1))+(pl.p.fee||0);if(S.money-c>=mx*6){sc=x;cost=c;break}}
  if(sc<0)return;const name=((TW[T(t).n]?pick(TW[T(t).n]):'')+' '+(GW[g]?pick(GW[g]):'')).trim().slice(0,16)||('프로젝트 '+(S.games.length+1));
- S.money-=cost;txSpend(cost);S.plan=null;S.proj={grow:{},name,g,t,p:pl.p.id,scale:sc,prog:0,ph:-1,focus:[0,0,0],pts:{fun:0,cre:0,gfx:0,snd:0},bugs:0,seq:null};{const te=titleEval(name,g,t,0);S.proj.te=te;S.proj.tb=te.tb}
+ S.money-=cost;txSpend(cost);S.plan=null;S.proj={grow:{},name,g,g2:null,t,p:pl.p.id,scale:sc,prog:0,ph:-1,focus:[0,0,0],pts:{fun:0,cre:0,gfx:0,snd:0},bugs:0,seq:null};if(hybOn()){const hc=hybCands({g}).filter(id=>hybI(g,id).v===3);if(hc.length)S.proj.g2=hc[0]}{const te=titleEval(name,g,t,0);S.proj.te=te;S.proj.tb=te.tb}
  log(`[자동 기획] 「${name}」 개발 시작 (${G(g).n}·${T(t).n}·${pl.p.n}·${SCALE[sc].n})`,'sys')}
 function autoHireTick(){if(!S.autoHire||!autoOn()||S.ch==='solo'||!S.cand||S.staff.length>=desks())return;const mx=mexp();
  const c=S.cand.map((x,i)=>({s:x,i,sign:Math.round(x.sal*TIER[x.tier].sign*(1-ML('sign')*.1))})).filter(o=>!o.s.pet&&S.money-o.sign>=8*(mx+o.s.sal)).sort((a,b)=>ssum(b.s)/(b.s.sal+1)-ssum(a.s)/(a.s.sal+1))[0];if(!c)return;
