@@ -150,6 +150,9 @@ html[data-era] .betai{display:none!important}
 #mbox .reqm .rqm b{font-size:17px}
 #mbox .reqm .rqw{font-size:12px;font-weight:400;color:#6b5a3e!important;margin:4px 0 0}
 #mbox .reqm .rqs{position:absolute;right:16px;top:44px;transform:rotate(-12deg);border:3px solid #b23a2a;color:#b23a2a!important;padding:2px 8px;font-size:14px;letter-spacing:2px;opacity:.55;pointer-events:none}
+
+html:lang(ko) body,html:lang(ko) button,html:lang(ko) input,html:lang(ko) textarea{word-break:keep-all;overflow-wrap:break-word}
+html:lang(ko) p,html:lang(ko) li{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -1412,10 +1415,11 @@ const TRID={'체력왕':'tough','버그 장인':'debug','완벽주의자':'perfe
 if(GD)for(const t of GD.traits){const id=TRID[t.n];if(!id)continue;const ex=TRAITS.find(x=>x.id===id);if(ex){ex.d=t.d;continue}
  const k=String(t.k||'');TRAITS.push({id,n:t.n,d:t.d,x:1,c:k.includes('셀럽')?'linear-gradient(90deg,#ffcc33,#ff7ac8)':k.includes('히든')?'#5caad6':['bugmk','back','drift','bird','whim'].includes(id)?'#ff5c8a':'#4fb0a0'})}
 const TROPHY='<svg class="troph" width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c98f00" d="M3 2h10v1H3zM2 3h2v3H2zM12 3h2v3h-2zM3 6h1v1H3zM12 6h1v1h-1zM6 10h4v2H6zM4 13h8v2H4z"/><path fill="#ffcc33" d="M4 3h8v4H4zM5 7h6v2H5zM7 9h2v1H7zM5 12h6v1H5z"/><path fill="#fff6c0" d="M5 4h1v2H5z"/></svg>';
-const RKEY='garage-goty-records',VER='v1.90';
+const RKEY='garage-goty-records',VER='v1.90.1';
 addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;const a=t.getAttribute('src')||'',a0=t.dataset.os||a;if(!/^(icons|scenes|cards)\//.test(a0))return;if(!t.dataset.rt){t.dataset.rt='1';t.dataset.os=a;t.src=a.replace(/^(icons|scenes|cards)\//,'');return}if(t.dataset.rt==='1'){t.dataset.rt='2';t.src=window.GHCDN+a0.replace(/^(icons|scenes|cards)\//,'');return}const fb=t.dataset.fb;if(fb){t.replaceWith(document.createTextNode(fb))}else if(/^scenes\//.test(a0)){const p=t.closest('.scn');if(p)p.remove();else t.remove()}else if(/^cards\//.test(a0)){t.style.display='none'}else if(/^icons\//.test(a0)){try{const k=Object.keys(EMI).find(x=>a0.endsWith('/'+EMI[x]+'.png'));if(k){const sp=document.createElement('span');sp.textContent=k;sp.style.cssText='font-size:1.4em;line-height:1';t.replaceWith(sp)}else t.style.visibility='hidden'}catch(_){t.style.visibility='hidden'}}},true);
 function scn(k){return`<div class="scn"><img src="scenes/${k}.png" alt=""></div>`}
 const CHANGES=[
+ ['v1.90.1','2027.01.01','한국어 글자가 단어 중간에서 줄이 바뀌던 문제 수정 (예: 「이야」가 「이/야」로 끊기던 것). 이제 띄어쓰기 단위로 줄이 바뀌어요.'],
  ['v1.90','2027.01.01','물가(인플레이션) 추가: 자금·월급·월세·개발비·상점·광고·외주·의뢰·게임 매출 등 모든 돈이 한국 실제 물가 흐름(1997~98년 IMF 급등, 2022년 고물가 포함)을 따라 해마다 올라요. 들어오는 돈과 나가는 돈이 똑같이 올라서 난이도는 그대로예요. 연말마다 게임일보에 물가 기사가 실려요.'],
  ['v1.89','2027.01.01','의뢰·계약 미션 추가: 1992년부터 가끔 가상 회사·라이벌 게임사·기기 회사가 의뢰서를 보내요. 난이도 ★1~★4, 별이 많을수록 장르·테마·플랫폼·판매량·규모·기한·특수 조건이 하나씩 붙어요(쉬움 난이도일수록 쉬운 의뢰가 자주 와요). 계약하면 선금, 조건대로 출시하면 성공 보너스와 최종 점수(★당 100), 회사와의 관계가 좋아져 더 큰 의뢰가 와요. 기한을 넘기면 선금 절반을 돌려주고 관계가 나빠지며, 너무 나빠지면 거래가 끊겨요.'],
  ['v1.88.9','2027.01.01','게임 중 설정 창의 「저장하고 메인 메뉴로」 버튼을 어느 탭에서든 맨 아래 왼쪽(닫기 반대편)에 늘 보이게 했어요.'],
